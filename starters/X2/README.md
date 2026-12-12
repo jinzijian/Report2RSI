@@ -1,4 +1,6 @@
-# X2 · Read KV pages in time for decoding
+# RSI-024 · Extend the KV cache to SSD for long-context inference
+
+This CPU starter demonstrates the page interface, correctness checks and cache limits. The independent reproduction task goes further. Build a GPU-initiated storage backend for a shared decoder and measure complete generation with real NVMe transfers. The directory keeps its original name so existing scripts continue to work.
 
 Implement a cache planner for a decoder with limited GPU and host memory. Layer computation gives the planner time to transfer pages whose IDs have already been revealed. The judge controls the selector, page contents, and consumption events.
 
@@ -14,7 +16,7 @@ python3 -m cProfile -s cumulative dev.py
 
 The example prints the planner's commands for a sequence of reveal and consume events. Each event identifies a session, token, layer, and list of page IDs.
 
-## Implement and submit
+## Modify the CPU starter
 
 Edit `Planner` in `solution.py`. Return a JSON array of commands for each event. The judge executes them in order. The tiers are `hbm` and `dram`, and one slot holds one entire page.
 
@@ -27,12 +29,12 @@ Edit `Planner` in `solution.py`. Return a JSON array of commands for each event.
 
 At each consume event, every requested page must be present in HBM when the commands finish. The judge checks slot capacity, page identity and content, and attention output. Timing continues through the final outstanding transfer.
 
-CPU development uses two logical memory pools and file reads that can hit the operating system cache. The target profile requires a Linux CUDA host, the Qwen2.5-0.5B model, FlashInfer, and a dedicated scratch directory on local NVMe. Hardware evidence includes verified direct reads, peak memory, miss wait, and cold and warm completion times.
+The CPU example uses logical pools and reads that can hit the operating system cache. For GPU measurements, hold the selector, cache policy and attention backend fixed. Use dedicated disposable NVMe storage on a compatible CUDA host. Measure actual storage traffic, peak memory and both cold and warm runs through the last transfer. Never run raw write tests on a drive containing data you need.
 
 After editing, run this command from `starters/X2`.
 
 ```sh
-git diff --relative HEAD -- solution.py > ../../X2.patch
+git diff --relative HEAD -- solution.py > ../../RSI-024.patch
 ```
 
-[Task card and report source](https://jinzijian.github.io/Report2RSI/#case-X2) · [Contribution guide](../../CONTRIBUTING.md)
+[Task card and report source](https://jinzijian.github.io/Report2RSI/#case-RSI-024) · [Contribution guide](../../CONTRIBUTING.md)

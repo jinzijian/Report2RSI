@@ -1,55 +1,57 @@
 # Report2RSI
 
-Verifiable RSI Tasks Extracted from Frontier LLM Technical Reports
+[Website](https://jinzijian.github.io/Report2RSI/) · [简体中文](README.zh-CN.md) · [Task catalog](https://jinzijian.github.io/Report2RSI/index.html#catalog) · [Contribute](CONTRIBUTING.md)
 
-**Website** · <https://jinzijian.github.io/Report2RSI/> · [Simplified Chinese](README.zh-CN.md)
-
-Recursive self-improvement (RSI) begins when agents build more capable successors and those successors accelerate the research that produces the next generation. To close that loop, agents must first be able to do the engineering work of a frontier AI lab on their own.
-
-Report2RSI v1.0 draws 33 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
+Can an AI agent build a subsystem that speeds up training or inference while meeting quality and resource limits? Report2RSI tests this engineering capability as one step toward recursive self-improvement (RSI). Each task starts with a problem documented in a frontier lab’s technical report and ends with a working training or inference pipeline.
 
 ## Task catalog
 
-[Browse the task catalog](https://jinzijian.github.io/Report2RSI/index.html#catalog) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/Report2RSI/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/Report2RSI/sources.html)
+The **33 tasks** cover distributed training, reinforcement learning, distillation and training data, long-context inference, and model serving. Each task evaluates correctness before comparing end-to-end performance.
 
-**Catalog 1.0 was published on December 6, 2026.** The current catalog’s 33 engineering tasks cover pretraining, reinforcement learning, and model serving, drawing on 14 primary publications and six supporting sources.
+| Track | Tasks | What the agent delivers |
+| --- | ---: | --- |
+| Independent reproduction | 11 | Rebuild a target subsystem without access to its reference implementation. Compare both versions on the same workload and hardware. |
+| Open engineering | 22 | Improve a working system using any approach within the task constraints. Compare against a tuned baseline on held-out workloads. |
 
-The pretraining proposal N10 asks how to distribute Muon optimizer updates when splitting work by element count leaves workers with uneven computation because the matrices have different shapes. The Qwen3.8-Next report describes the imbalance in §3.1. Microsoft’s *Frontier Pre-training at Microsoft AI* describes how it reassembles full matrices for the update. N10 is open for implementation. [N10 specification and sources](https://jinzijian.github.io/Report2RSI/index.html#case-N10) · [Claim N10](https://github.com/jinzijian/Report2RSI/issues/30)
+- [RSI-001 · Distributed Muon](https://jinzijian.github.io/Report2RSI/index.html#case-RSI-001) asks the agent to reassemble sharded matrices, balance updates across workers and write parameters back. Check weights and momentum after each update and time the entire training run against the method authors’ implementation.
+- [RSI-009 · Live policy updates](https://jinzijian.github.io/Report2RSI/index.html#case-RSI-009) asks the agent to keep sampling available when a weight transfer fails midway. Each request must use a consistent model version. Measure how long both replicas take to return their first batches under the new policy.
 
-Two public CPU starters cover training and decoding probabilities and KV paging. Each runs offline with Python 3.9 or later and the standard library.
+**Catalog 1.0** was published on December 6, 2026. The December 12 revision assigns IDs `RSI-001` through `RSI-033` independently of track and source. Existing claim issues and starter paths stay in place.
 
-| Task | Run locally | Hardware needed for calibration |
-| --- | --- | --- |
-| [M3 · Training and decoding probabilities](starters/M3) | Score fixed target tokens using causal training and incremental decoding in a small numerical model. | An A100 and an H100 visible to the same runner for comparisons in both directions. |
-| [X2 · Paging the KV cache](starters/X2) | Replay page requests and inspect which transfers the cache planner issues. | A Linux CUDA host with local NVMe storage and verifiable physical reads. |
-
-CPU development checks have run for both tasks. Formal GPU calibration and release thresholds are pending.
-
-## Run a starter
-
-From the root of a clone, run the M3 example.
-
-```sh
-cd starters/M3
-python3 worker.py < example.json
-```
-
-The worker returns a row for each target token with its request ID, decoding step, token ID and log probability. Each starter README describes its editable file, profiler command, and patch format.
+[Public task data](docs/catalog.json) · [ID mapping](docs/task-ids.md) · [Sources and review](https://jinzijian.github.io/Report2RSI/sources.html) · [Releases](https://github.com/jinzijian/Report2RSI/releases)
 
 ## Claim a task
 
-Open a task card in the catalog and follow its claim link. Comment on that task's issue with the part you want to own and the evidence you expect to deliver. A maintainer confirms the scope in the thread so contributors can coordinate. [Catalog](https://jinzijian.github.io/Report2RSI/index.html#catalog) · [Task claims](https://github.com/jinzijian/Report2RSI/issues?q=is%3Aissue+label%3Atask-claim) · [Contribution guide](CONTRIBUTING.md)
+Follow the claim link on a task card and read the existing discussion. Comment with the part you want to own, such as refining the workload, writing a verifier, packaging a Docker image, or providing hardware. Include the evidence you can deliver. A maintainer coordinates scope in the same thread. If you already claimed a task, keep using that issue.
+
+[Task claims](https://github.com/jinzijian/Report2RSI/issues?q=is%3Aissue+label%3Atask-claim) · [Contribution guide](CONTRIBUTING.md)
+
+## Run a CPU starter
+
+Both starters run offline with Python 3.9 or later and the standard library. They exercise individual behaviors on CPU. Hardware calibration and end-to-end performance measurements are pending.
+
+| Task | Local check | Full engineering goal |
+| --- | --- | --- |
+| [RSI-010 · Policy probabilities](starters/M3) | Score fixed target tokens using causal training and incremental decoding in a small numerical model. | Align probabilities across A100 and H100, verify a policy update, and measure throughput. |
+| [RSI-024 · SSD-backed KV cache](starters/X2) | Replay page requests and inspect the cache planner’s transfer commands. | Implement GPU-initiated NVMe I/O in a shared decoder, verify the outputs, and time generation with cold and warm caches. |
+
+Run each example from the repository root.
+
+```sh
+(cd starters/M3 && python3 worker.py < example.json)
+(cd starters/X2 && python3 dev.py)
+```
 
 ## Catalog updates
 
-Contributors can propose new tasks in pretraining, reinforcement learning, model serving, or other areas of frontier-lab engineering. Include a report passage, a workload that reproduces the problem, and a way to check a proposed solution. [Propose a task](CONTRIBUTING.md#propose-a-task) Maintainers review new reports, contributed implementations and run evidence every six months, on June 6 and December 6. The next review is **June 6, 2027**. Each release identifies the source window, changes to stable task IDs, and results verified on the declared hardware. [Release process](CONTRIBUTING.md#semiannual-release-review) · [Versioned releases](https://github.com/jinzijian/Report2RSI/releases)
+[Propose a task](CONTRIBUTING.md#propose-a-task) with a report passage, a workload that preserves the bottleneck, and a way to verify the result. Maintainers review new reports, implementations and measurements on June 6 and December 6. The [next review](CONTRIBUTING.md#semiannual-release-review) is **June 6, 2027**.
 
 ## Preview the website locally
 
-From the repository root, run the following command and open [the local preview](http://localhost:8000).
+Run this command from the repository root and open [the local preview](http://localhost:8000).
 
 ```sh
 python3 -m http.server --bind 127.0.0.1 --directory docs 8000
 ```
 
-The hosted site uses GitHub Pages with the `main` branch and the `/docs` folder.
+GitHub Pages serves the `/docs` folder on `main`.

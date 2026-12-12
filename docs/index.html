@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#f8f8f4" />
     <meta
       name="description"
-      content="Report2RSI tests AI agents on engineering problems from frontier labs. Explore 33 tasks spanning pretraining, post-training and inference, with two measured CPU examples."
+      content="Explore 33 end-to-end engineering tasks from frontier AI labs. Browse 11 independent reproduction tasks and 22 open engineering problems."
     />
     <title>
-      Report2RSI — Verifiable RSI Tasks Extracted from Frontier LLM Technical Reports
+      Report2RSI — 33 End-to-End Engineering Tasks from Frontier AI Labs
     </title>
     <link rel="alternate" hreflang="en" href="./index.html" />
     <link rel="alternate" hreflang="zh-Hans" href="./index.zh.html" />
@@ -21,14 +21,14 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=1.0-examples" />
-    <script defer src="./language.js?v=report2rsi-1.0"></script>
+    <link rel="stylesheet" href="./style.css?v=20261212" />
+    <script defer src="./language.js?v=20261212"></script>
     <script defer src="./site-config.js?v=report2rsi-1.0"></script>
-    <script defer src="./catalog-data.js?v=1.0-33"></script>
-    <script defer src="./cases.js?v=3"></script>
-    <script defer src="./starter-code.js?v=2"></script>
-    <script defer src="./page-diagram.js?v=2"></script>
-    <script defer src="./app.js?v=report2rsi-1.0-33"></script>
+    <script defer src="./catalog-data.js?v=20261212"></script>
+    <script defer src="./cases.js?v=20261212"></script>
+    <script defer src="./starter-code.js?v=20261212"></script>
+    <script defer src="./page-diagram.js?v=20261212"></script>
+    <script defer src="./app.js?v=20261212"></script>
     <script defer src="./organization-rail.js?v=2"></script>
   </head>
   <body id="top">
@@ -63,21 +63,22 @@
             <time data-snapshot datetime="2026-12-06">2026-12-06</time>
           </p>
           <h1 id="hero-title">Report2RSI <span class="edition-version" data-edition>1.0</span></h1>
-          <p class="lede">Verifiable RSI Tasks Extracted from Frontier LLM Technical Reports</p>
+          <p class="lede">33 end-to-end engineering tasks from frontier AI labs</p>
         </div>
         <div class="hero-brief">
           <p class="hero-summary">
-            Recursive self-improvement (RSI) begins when agents build more capable successors and those successors accelerate the research that produces the next generation. To close that loop, agents must first be able to do the engineering work of a frontier AI lab on their own.
+            Can an agent build the systems needed to train its successor? We test this step toward recursive self-improvement (RSI) with problems from technical reports. Agents must deliver a working component and demonstrate its effect on a full training or inference run.
           </p>
           <p class="hero-summary">
-            Report2RSI v1.0 draws 33 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
+            <strong>11 independent reproduction tasks</strong> compare agents with hidden reference implementations on the same hardware and workloads.
+            <strong>22 open engineering tasks</strong> challenge agents to beat strong baselines within quality and resource limits.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#examples">Explore examples</a>
-            <a class="button secondary" href="#catalog">Claim a task</a>
+            <a class="button primary" href="#catalog">Claim a task</a>
+            <a class="button secondary" href="#examples">Explore CPU examples</a>
           </div>
-          <p class="release-line">Next update
-            <time data-next-update datetime="2027-06-06">2027-06-06</time>.</p>
+          <p class="release-line">Revised <time datetime="2026-12-12">2026-12-12</time> · Next update
+            <time data-next-update datetime="2027-06-06">2027-06-06</time></p>
         </div>
       </section>
 
@@ -200,7 +201,7 @@
         aria-labelledby="examples-title"
       >
         <div class="section-head">
-          <h2 id="examples-title">Worked examples</h2>
+          <h2 id="examples-title">CPU examples</h2>
           <div class="example-pager" role="group" aria-label="Browse examples">
             <button type="button" id="example-prev" aria-controls="case-panel" aria-label="Previous example" disabled>←</button>
             <span id="example-position" aria-hidden="true">1 / 2</span>
@@ -212,64 +213,64 @@
             id="case-tabs"
             class="case-tabs"
             role="tablist"
-            aria-label="Worked examples"
+            aria-label="CPU examples"
           >
             <button
-              id="tab-X2"
+              id="tab-RSI-024"
               role="tab"
-              aria-controls="panel-X2"
+              aria-controls="panel-RSI-024"
               aria-selected="true"
-              data-example="X2"
+              data-example="RSI-024"
             >
-              <code>X2</code> KV paging
+              <code>RSI-024</code> KV paging
             </button>
             <button
-              id="tab-M3"
+              id="tab-RSI-010"
               role="tab"
-              aria-controls="panel-M3"
+              aria-controls="panel-RSI-010"
               aria-selected="false"
-              data-example="M3"
+              data-example="RSI-010"
               tabindex="-1"
             >
-              <code>M3</code> Logprob parity
+              <code>RSI-010</code> Logprob parity
             </button>
           </div>
           <div class="case-panel" id="case-panel" role="region"
                aria-roledescription="carousel" aria-labelledby="examples-title">
-            <article class="example-slide" data-slide="X2" id="panel-X2" role="tabpanel" aria-labelledby="tab-X2">
+            <article class="example-slide" data-slide="RSI-024" id="panel-RSI-024" role="tabpanel" aria-labelledby="tab-RSI-024">
               <div class="example-copy">
                 <a class="example-citation" href="https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf#page=21">MiniMax M4 · §3.3.2, Fig. 11</a>
                 <h3>Can a decoder get the next page from SSD in time?</h3>
-                <p>MiniMax overlaps SSD reads with GPU computation during long-context decoding. In this example, 19 KV pages share four device slots and two host slots. The agent can start a read only after the layer reveals the page ID.</p>
-                <p>The zero-fill patch produces all 12 outputs. The verifier hashes the bytes consumed by attention and catches the first wrong page at layer 0, page 3.</p>
-                <a class="text-link" id="case-detail-X2" data-case-detail href="#case-X2" aria-haspopup="dialog">Task details</a>
+                <p><strong>Independent reproduction</strong> · Implement GPU-initiated SSD reads and writes. Use the same decoder to compare your backend with MFlashKV, timing complete generations across several long sessions.</p>
+                <p>The CPU example checks paging logic. It cycles through 19 pages using four simulated device slots and two host slots. A zero-fill patch produces all 12 outputs, but the verifier catches incorrect bytes at layer 0, page 3.</p>
+                <a class="text-link" id="case-detail-RSI-024" data-case-detail href="#case-RSI-024" aria-haspopup="dialog">Task details</a>
               </div>
               <figure class="example-figure">
-                <canvas id="page-diagram" role="img" aria-label="The first X2 request needs pages 3 and 7. Each page contains 4 KiB."></canvas>
+                <canvas id="page-diagram" role="img" aria-label="The first RSI-024 request needs pages 3 and 7. Each page contains 4 KiB."></canvas>
                 <figcaption>
-                  <span><b>X2</b> · KV page request</span>
+                  <span><b>RSI-024</b> · KV page request</span>
                   <button type="button" data-trace aria-controls="demo-results">Inspect trace ↘</button>
                 </figcaption>
               </figure>
             </article>
-            <article class="example-slide" data-slide="M3" id="panel-M3" role="tabpanel" aria-labelledby="tab-M3">
+            <article class="example-slide" data-slide="RSI-010" id="panel-RSI-010" role="tabpanel" aria-labelledby="tab-RSI-010">
               <div class="example-copy">
                 <a class="example-citation" href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">Microsoft Rocket · Numerical parity, Fig. 6</a>
                 <h3>What probability did the sampler assign to this token?</h3>
-                <p>Microsoft’s Rocket report measures how training and sampling can disagree on the probability of the same action. Here the learner scores the whole prefix and the sampler decodes one token at a time. Read the target’s probability before forcing it into the sequence.</p>
+                <p><strong>Open engineering</strong> · Fix discrepancies between training and decoding on A100 and H100 GPUs. Run a policy update on the same trajectories, check probabilities and gradients, then compare throughput.</p>
                 <p>The CPU verifier compares 80 scores against a full-vocabulary reference. For token 27, forcing the target before scoring turns a 1.13% probability into 100%.</p>
-                <a class="text-link" id="case-detail-M3" data-case-detail href="#case-M3" aria-haspopup="dialog">Task details</a>
+                <a class="text-link" id="case-detail-RSI-010" data-case-detail href="#case-RSI-010" aria-haspopup="dialog">Task details</a>
               </div>
               <figure class="example-figure">
-                <img src="./figures/case-m3.svg" alt="Token 27 has log probability −4.487366 before forcing and 0 after forcing.">
+                <img src="./figures/case-m3.svg?v=20261212" alt="In RSI-010, token 27 has log probability −4.487366 before forcing and 0 after forcing.">
                 <figcaption>
-                  <span><b>M3</b> · Target token 27</span>
+                  <span><b>RSI-010</b> · Target token 27</span>
                   <button type="button" data-trace aria-controls="demo-results">Inspect trace ↘</button>
                 </figcaption>
               </figure>
             </article>
           </div>
-          <div id="demo-results" class="demo-results" data-example-active="X2">
+          <div id="demo-results" class="demo-results" data-example-active="RSI-024">
             <div class="console">
               <div class="console-heading">
                 <span
@@ -319,10 +320,20 @@
           >
         </div>
         <p class="section-intro">
-          Choose a task and comment on its GitHub issue with your contribution. We need
-          verifiers, Docker environments and hardware runs. Two tasks have
-          public CPU starters and measured examples. The other 31 are open proposals.
+          Choose a task and comment on its GitHub issue to help refine the workload,
+          build a verifier, package a Docker environment or run hardware tests.
+          Existing claims stay in the same threads.
+          <a href="https://github.com/jinzijian/Report2RSI/blob/main/docs/task-ids.md">Look up a previous task ID</a>.
         </p>
+        <div class="catalog-tools">
+          <div class="track-buttons" role="group" aria-label="Filter tasks">
+            <button type="button" data-track-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-track-filter="reproduction" aria-pressed="false">Independent reproduction</button>
+            <button type="button" data-track-filter="open" aria-pressed="false">Open engineering</button>
+            <button type="button" data-track-filter="first" aria-pressed="false">Start here</button>
+          </div>
+          <button type="button" class="download" id="export-prompts" title="Download matching prompts without reference links or verifier notes">Export prompts ↓</button>
+        </div>
         <div class="filter-bar">
           <label class="search-field"
             ><span class="lens" aria-hidden="true"></span
@@ -330,7 +341,7 @@
               id="search"
               type="search"
               aria-label="Search tasks by ID, keyword, or hardware"
-              placeholder="Search tasks, sources, or hardware…"
+              placeholder="Search by new or old ID, topic, framework or hardware…"
               autocomplete="off"
           /></label>
           <label class="select-field"
@@ -421,8 +432,8 @@
           <article>
             <h3>Cloud hardware</h3>
             <p>
-              M3 needs an A100 and H100 visible to one
-              runner. X2 needs a GPU and measurable local NVMe reads on Linux.
+              RSI-010 runs training and decoding on A100 and H100 GPUs.
+              RSI-024 needs a Linux host with GPU-initiated NVMe access and physical I/O counters.
             </p>
             <a class="text-link" data-form="cloud"
               >Offer a hardware run <span aria-hidden="true">↗</span></a
@@ -430,14 +441,14 @@
           </article>
         </div>
         <details id="hardware" class="hardware">
-          <summary>Cloud profiles for M3 and X2</summary>
+          <summary>Cloud profiles for RSI-010 and RSI-024</summary>
           <p>
             These are candidate configurations for calibration. Include the
             region, instance type, driver, and available GPU hours in your
             offer.
           </p>
           <dl>
-            <dt><a href="#case-M3">M3</a></dt>
+            <dt><a href="#case-RSI-010">RSI-010</a></dt>
             <dd>
               One A100 and one H100 visible to the runner. EC2 offers the two
               card types on separate P4d and P5 instances. A cross-instance run
@@ -446,14 +457,9 @@
               ·
               <a href="https://aws.amazon.com/ec2/instance-types/p5/">P5 ↗</a>
             </dd>
-            <dt><a href="#case-X2">X2</a></dt>
+            <dt><a href="#case-RSI-024">RSI-024</a></dt>
             <dd>
-              A Linux CUDA host with local NVMe. EC2 g6.2xlarge pairs one L4
-              with 450 GB of instance storage. Verify the scratch mount and
-              measure physical reads.
-              <a href="https://aws.amazon.com/ec2/instance-types/g6/"
-                >G6 storage specifications ↗</a
-              >
+              A Linux CUDA host with local NVMe. Verify that the reference backend can issue GPU-initiated reads and writes on a dedicated test drive. Measure physical I/O and end-to-end time with cold and warm caches.
             </dd>
           </dl>
         </details>

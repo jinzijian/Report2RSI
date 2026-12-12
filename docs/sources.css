@@ -165,8 +165,8 @@
 }
 .location-list li {
   display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 4px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 12px;
   padding: 5px 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -176,7 +176,17 @@
 .location-list li:last-child {
   border: 0;
 }
+.location-list li > span {
+  overflow-wrap: anywhere;
+  color: var(--soft);
+}
+.location-list strong {
+  display: block;
+  font-weight: 550;
+  color: var(--ink);
+}
 .location-list .spec-id {
+  white-space: nowrap;
   color: var(--rust);
   font: 12px/1.6 var(--mono);
 }

@@ -1,0 +1,73 @@
+{
+  "task": "RSI-010",
+  "legacy_id": "M3",
+  "version": "0.1.0",
+  "split": "public",
+  "seed": 42,
+  "profile": "cpu-smoke",
+  "device": "Apple M4 CPU, arm64",
+  "scope": "Natural-log probabilities in nats. CPU micro-LM with BF16 weights, two reduction orders, two paths and 20 fixed target tokens. A and B label CPU algorithms. CUDA performance and hardware-specific error are unmeasured.",
+  "leaderboard_eligible": false,
+  "runs": [
+    {
+      "run_id": "20261207T022308Z-bed73d09ce",
+      "implementation": "Submitted precision-aligned patch",
+      "status": "passed",
+      "example": {
+        "request": 1,
+        "step": 0,
+        "target_token": 27,
+        "path": "A.decode",
+        "full_vocabulary_reference_logprob": -4.487366187714336,
+        "observed_logprob": -4.487366187714335,
+        "absolute_error": 8.881784197001252e-16
+      },
+      "verified_token_scores": 80,
+      "expected_token_scores": 80,
+      "max_path_error": {
+        "A.train": 8.881784197001252e-16,
+        "A.decode": 8.881784197001252e-16,
+        "B.train": 8.881784197001252e-16,
+        "B.decode": 8.881784197001252e-16
+      },
+      "first_mismatch": null,
+      "thresholds": {
+        "cpu_oracle_max_abs": 2e-05
+      }
+    },
+    {
+      "run_id": "20261207T022308Z-1e936027b5",
+      "implementation": "Submitted score-after-forcing patch",
+      "status": "failed",
+      "example": {
+        "request": 1,
+        "step": 0,
+        "target_token": 27,
+        "path": "A.decode",
+        "full_vocabulary_reference_logprob": -4.487366187714336,
+        "observed_logprob": 0.0,
+        "absolute_error": 4.487366187714336
+      },
+      "verified_token_scores": 0,
+      "expected_token_scores": 80,
+      "max_path_error": {
+        "A.train": 4.1813377738009194e-07,
+        "A.decode": 6.34829697435477,
+        "B.train": 3.068052087940032e-07,
+        "B.decode": 6.34829697435477
+      },
+      "first_mismatch": [
+        "A.decode",
+        [
+          1,
+          0,
+          27
+        ],
+        4.487366187714336
+      ],
+      "thresholds": {
+        "cpu_oracle_max_abs": 2e-05
+      }
+    }
+  ]
+}

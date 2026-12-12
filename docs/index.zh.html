@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#f8f8f4" />
     <meta
       name="description"
-      content="Report2RSI 用前沿 AI 实验室的工程问题评测智能体。探索涵盖预训练、后训练和推理的 33 道题，以及两个公开 CPU 实测示例。"
+      content="Report2RSI 从前沿 AI 实验室的技术报告中提炼了 33 道端到端工程题，涵盖 11 道独立复现题和 22 道开放研发题。"
     />
     <title>
-      Report2RSI — 从前沿大语言模型技术报告中提炼的可复验 RSI 任务
+      Report2RSI — 前沿 AI 实验室的 33 道端到端工程题
     </title>
     <link rel="alternate" hreflang="en" href="./index.html" />
     <link rel="alternate" hreflang="zh-Hans" href="./index.zh.html" />
@@ -21,14 +21,14 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=1.0-examples" />
-    <script defer src="./language.js?v=report2rsi-1.0"></script>
+    <link rel="stylesheet" href="./style.css?v=20261212" />
+    <script defer src="./language.js?v=20261212"></script>
     <script defer src="./site-config.js?v=report2rsi-1.0"></script>
-    <script defer src="./catalog-data.zh.js?v=1.0-33"></script>
-    <script defer src="./cases.zh.js?v=3"></script>
-    <script defer src="./starter-code.js?v=2"></script>
-    <script defer src="./page-diagram.js?v=2"></script>
-    <script defer src="./app.js?v=report2rsi-1.0-33"></script>
+    <script defer src="./catalog-data.zh.js?v=20261212"></script>
+    <script defer src="./cases.zh.js?v=20261212"></script>
+    <script defer src="./starter-code.js?v=20261212"></script>
+    <script defer src="./page-diagram.js?v=20261212"></script>
+    <script defer src="./app.js?v=20261212"></script>
     <script defer src="./organization-rail.js?v=2"></script>
   </head>
   <body id="top">
@@ -63,21 +63,22 @@
             <time data-snapshot datetime="2026-12-06">2026-12-06</time>
           </p>
           <h1 id="hero-title">Report2RSI <span class="edition-version" data-edition>1.0</span></h1>
-          <p class="lede">从前沿大语言模型技术报告中提炼的可复验 RSI 任务</p>
+          <p class="lede">来自前沿 AI 实验室的 33 道端到端工程题</p>
         </div>
         <div class="hero-brief">
           <p class="hero-summary">
-            递归自我改进（RSI）始于一个闭环：智能体构建更强的下一代，再由下一代加速研发本身。要走向这一闭环，智能体必须先能独立完成前沿 AI 实验室的一线工程。
+            智能体能独立开发训练下一代模型所需的系统吗？这是递归自我改进（RSI）所需的能力。我们从技术报告中选取工程难题，要求智能体将实现接入训练或推理流程，验证结果并测量全程性能。
           </p>
           <p class="hero-summary">
-            Report2RSI v1.0 取材于前沿实验室近六个月的公开技术报告，提炼出 33 道真实研发难题，以可复验的工程结果为标尺，衡量智能体在大模型训练与推理的核心工程任务上的真实能力。基准此后每六个月更新一次，持续同步一线研发的最新挑战。
+            <strong>11 道独立复现题</strong>要求智能体在看不到参考实现的环境中开发，再用同一套硬件和负载比较效率。
+            <strong>22 道开放研发题</strong>允许自行改造现有系统，在质量和资源约束下争取超过强基线。
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#examples">查看运行示例</a>
-            <a class="button secondary" href="#catalog">认领任务</a>
+            <a class="button primary" href="#catalog">浏览并认领题目</a>
+            <a class="button secondary" href="#examples">查看 CPU 示例</a>
           </div>
-          <p class="release-line">下次更新
-            <time data-next-update datetime="2027-06-06">2027-06-06</time>。</p>
+          <p class="release-line">题面修订 <time datetime="2026-12-12">2026-12-12</time> · 下次更新
+            <time data-next-update datetime="2027-06-06">2027-06-06</time></p>
         </div>
       </section>
 
@@ -198,7 +199,7 @@
         aria-labelledby="examples-title"
       >
         <div class="section-head">
-          <h2 id="examples-title">运行示例</h2>
+          <h2 id="examples-title">CPU 示例</h2>
           <div class="example-pager" role="group" aria-label="切换运行示例">
             <button type="button" id="example-prev" aria-controls="case-panel" aria-label="上一个示例" disabled>←</button>
             <span id="example-position" aria-hidden="true">1 / 2</span>
@@ -213,61 +214,61 @@
             aria-label="运行示例"
           >
             <button
-              id="tab-X2"
+              id="tab-RSI-024"
               role="tab"
-              aria-controls="panel-X2"
+              aria-controls="panel-RSI-024"
               aria-selected="true"
-              data-example="X2"
+              data-example="RSI-024"
             >
-              <code>X2</code> KV 缓存分页
+              <code>RSI-024</code> KV 缓存分页
             </button>
             <button
-              id="tab-M3"
+              id="tab-RSI-010"
               role="tab"
-              aria-controls="panel-M3"
+              aria-controls="panel-RSI-010"
               aria-selected="false"
-              data-example="M3"
+              data-example="RSI-010"
               tabindex="-1"
             >
-              <code>M3</code> 对数概率对齐
+              <code>RSI-010</code> 策略概率偏差
             </button>
           </div>
           <div class="case-panel" id="case-panel" role="region"
                aria-roledescription="轮播" aria-labelledby="examples-title">
-            <article class="example-slide" data-slide="X2" id="panel-X2" role="tabpanel" aria-labelledby="tab-X2">
+            <article class="example-slide" data-slide="RSI-024" id="panel-RSI-024" role="tabpanel" aria-labelledby="tab-RSI-024">
               <div class="example-copy">
                 <a class="example-citation" href="https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf#page=21">MiniMax M4 · §3.3.2，图 11</a>
                 <h3>解码器能及时从 SSD 读回下一页吗？</h3>
-                <p>MiniMax 在长上下文解码时利用 GPU 计算的空档从 SSD 读回 KV 页。本例要访问 19 个不同的页，显存只能放 4 页，主存只能放 2 页。智能体要等当前层公布页号，才能安排读取。</p>
-                <p>用零填充冷页的补丁也能生成全部 12 个输出。裁判对注意力算子实际读到的字节计算摘要，在第 0 层消费第 3 页时检出了首处错误。</p>
-                <a class="text-link" id="case-detail-X2" data-case-detail href="#case-X2" aria-haspopup="dialog">题目详情</a>
+                <p><strong>独立复现</strong> · 为推理引擎实现 GPU 发起的 SSD 读写，用同一解码器对比 MFlashKV 和参赛实现，测量多条长会话的完整生成时间。</p>
+                <p>CPU 示例只检查分页逻辑。19 页数据共用 4 个模拟显存槽和 2 个主存槽。用零填充也能生成 12 个输出，但验证器核对注意力实际读到的数据时，在第 0 层的第 3 页就发现了错误。</p>
+                <a class="text-link" id="case-detail-RSI-024" data-case-detail href="#case-RSI-024" aria-haspopup="dialog">题目详情</a>
               </div>
               <figure class="example-figure">
-                <canvas id="page-diagram" role="img" aria-label="X2 的首个请求需要第 3 页和第 7 页，每页 4 KiB。"></canvas>
+                <canvas id="page-diagram" role="img" aria-label="RSI-024 的首个请求需要第 3 页和第 7 页，每页 4 KiB。"></canvas>
                 <figcaption>
-                  <span><b>X2</b> · KV 缓存页请求</span>
+                  <span><b>RSI-024</b> · KV 缓存页请求</span>
                   <button type="button" data-trace aria-controls="demo-results">查看事件轨迹 ↘</button>
                 </figcaption>
               </figure>
             </article>
-            <article class="example-slide" data-slide="M3" id="panel-M3" role="tabpanel" aria-labelledby="tab-M3">
+            <article class="example-slide" data-slide="RSI-010" id="panel-RSI-010" role="tabpanel" aria-labelledby="tab-RSI-010">
               <div class="example-copy">
                 <a class="example-citation" href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">Microsoft Rocket · 训推数值一致性，图 6</a>
                 <h3>采样器原本给这个词元多大的概率？</h3>
-                <p>微软 Rocket 报告测量了训练端和采样端给同一动作算出的概率偏差。本例中，训练端对完整前缀评分，采样端逐个词元解码。两端都要在强制追加目标词元之前读取它的概率。</p>
-                <p>CPU 裁判用全词表参考结果核对 80 个分数。词元 27 的概率约为 1.13%，如果先强制选中它再计算概率，结果会变成 100%。</p>
-                <a class="text-link" id="case-detail-M3" data-case-detail href="#case-M3" aria-haspopup="dialog">题目详情</a>
+                <p><strong>开放研发</strong> · 在 A100 和 H100 上修复训练与推理的概率偏差。用同一批轨迹完成策略更新，核验概率和梯度，再比较吞吐。</p>
+                <p>CPU 示例用全词表参考结果核对 80 个分数。强制追加词元 27 前，模型给它的概率约为 1.13%。如果先强制选中它再计算概率，结果就会变成 100%。</p>
+                <a class="text-link" id="case-detail-RSI-010" data-case-detail href="#case-RSI-010" aria-haspopup="dialog">题目详情</a>
               </div>
               <figure class="example-figure">
-                <img src="./figures/case-m3.zh.svg" alt="强制选中前，词元 27 的对数概率为 −4.487366；强制选中后为 0。">
+                <img src="./figures/case-m3.zh.svg?v=20261212" alt="RSI-010 中，词元 27 在强制选中前的对数概率为 −4.487366，强制选中后为 0。">
                 <figcaption>
-                  <span><b>M3</b> · 目标词元 27</span>
+                  <span><b>RSI-010</b> · 目标词元 27</span>
                   <button type="button" data-trace aria-controls="demo-results">查看事件轨迹 ↘</button>
                 </figcaption>
               </figure>
             </article>
           </div>
-          <div id="demo-results" class="demo-results" data-example-active="X2">
+          <div id="demo-results" class="demo-results" data-example-active="RSI-024">
             <div class="console">
               <div class="console-heading">
                 <span
@@ -317,8 +318,18 @@
           >
         </div>
         <p class="section-intro">
-          选一道题，在对应的 GitHub Issue 中留言，说明你想负责验证器、Docker 环境还是硬件实测。目前有 2 道题提供可在 CPU 上运行的起始代码和实测示例，其余 31 道处于提案阶段。
+          选一道题，在对应的 GitHub Issue 中说明你想负责的部分。可以细化题面、编写验证器、搭建 Docker 环境或提供硬件实测。
+          已认领的题目沿用原讨论串。<a href="https://github.com/jinzijian/Report2RSI/blob/main/docs/task-ids.md">查看新旧编号对照表</a>。
         </p>
+        <div class="catalog-tools">
+          <div class="track-buttons" role="group" aria-label="筛选任务">
+            <button type="button" data-track-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-track-filter="reproduction" aria-pressed="false">独立复现</button>
+            <button type="button" data-track-filter="open" aria-pressed="false">开放研发</button>
+            <button type="button" data-track-filter="first" aria-pressed="false">首批推荐</button>
+          </div>
+          <button type="button" class="download" id="export-prompts" title="只导出匹配题目，排除参考链接和验收说明">导出题面 ↓</button>
+        </div>
         <div class="filter-bar">
           <label class="search-field"
             ><span class="lens" aria-hidden="true"></span
@@ -326,7 +337,7 @@
               id="search"
               type="search"
               aria-label="按题号、关键词或硬件搜索任务"
-              placeholder="搜索任务、来源或硬件…"
+              placeholder="搜索新旧编号、方向、框架或硬件…"
               autocomplete="off"
           /></label>
           <label class="select-field"
@@ -406,7 +417,7 @@
           <article>
             <h3>云硬件</h3>
             <p>
-              M3 需要同一评测进程能访问 A100 和 H100。X2 需要一台带 GPU 的 Linux 主机，并能计量本地 NVMe 的实际读取量。
+              RSI-010 需要在 A100 和 H100 上运行训练和解码。RSI-024 需要支持 GPU 发起 NVMe 读写并能测量实际 I/O 的 Linux 主机。
             </p>
             <a class="text-link" data-form="cloud"
               >提供硬件实测 <span aria-hidden="true">↗</span></a
@@ -414,24 +425,21 @@
           </article>
         </div>
         <details id="hardware" class="hardware">
-          <summary>M3 与 X2 的云硬件配置</summary>
+          <summary>RSI-010 与 RSI-024 的云硬件配置</summary>
           <p>
             以下配置用于校准。认领硬件实测时，请注明区域、实例类型、驱动版本和可提供的 GPU 小时数。
           </p>
           <dl>
-            <dt><a href="#case-M3">M3</a></dt>
+            <dt><a href="#case-RSI-010">RSI-010</a></dt>
             <dd>
               评测进程须能访问一张 A100 和一张 H100。EC2 的 P4d 和 P5 实例分别提供这两种卡，跨实例运行还需要适配器。
               <a href="https://aws.amazon.com/ec2/instance-types/p4/">P4d ↗</a>
               ·
               <a href="https://aws.amazon.com/ec2/instance-types/p5/">P5 ↗</a>
             </dd>
-            <dt><a href="#case-X2">X2</a></dt>
+            <dt><a href="#case-RSI-024">RSI-024</a></dt>
             <dd>
-              使用带本地 NVMe 的 Linux CUDA 主机。EC2 g6.2xlarge 配有一张 L4 和 450 GB 实例存储。请核对临时盘挂载点并计量物理读取量。
-              <a href="https://aws.amazon.com/ec2/instance-types/g6/"
-                >G6 存储配置 ↗</a
-              >
+              请在配有 CUDA GPU 和专用 NVMe 测试盘的 Linux 主机上确认参考后端可以从 GPU 发起读写。记录冷、热缓存下的实际读写量和端到端耗时。
             </dd>
           </dl>
         </details>

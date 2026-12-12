@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="zh-Hans" href="./sources.zh.html">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css?v=1.0-bilingual">
-  <link rel="stylesheet" href="./sources.css">
+  <link rel="stylesheet" href="./sources.css?v=20261212">
   <script defer src="./language.js?v=1"></script>
 </head>
 <body class="source-page" id="top">
@@ -27,13 +27,13 @@
       <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Catalog 1.0 &nbsp;/&nbsp; Research methods</p>
       <h1>Sources &amp; review</h1>
       <p class="source-lede">Where do the 33 tasks come from, and what does it take for one to count?</p>
-      <p class="source-intro">The first edition covers pretraining, post-training and inference systems. We traced the 33 tasks to 14 primary publications from 13 labs. Ten are model technical reports. The others are Ai2’s Olmicro research paper, Microsoft AI’s Rocket and MiniMax’s Forge V2 engineering notes, and Thinking Machines Lab’s Inkling 2 Small release article. Six supporting records preserve earlier versions and companion evidence. For the proposed <a href="./index.html#case-N10">N10 pretraining task</a>, Qwen’s optimizer implementation and Microsoft’s <a href="#microsoft-mai-base-2">Scaling Muon</a> section document the cost of updating sharded matrices.</p>
+      <p class="source-intro">The 33 tasks draw on 14 primary publications from 13 labs. These include ten technical reports, Ai2’s Olmicro paper, engineering notes on Microsoft AI’s Rocket and MiniMax’s Forge V2, and the Inkling 2 Small release article from Thinking Machines Lab. Six supporting records cover earlier editions and companion evidence. For example, <a href="#qwen3-8-next">Qwen</a> and <a href="#microsoft-mai-base-2">Microsoft AI</a> both describe the cost of updating sharded matrices. <a href="./index.html#case-RSI-001">RSI-001</a> turns that problem into a distributed Muon optimizer task, measuring full training steps and checking each update.</p>
       <div class="source-jumps"><a class="button primary" href="#reports">Source index ↓</a><a class="button secondary" href="#review">Review criteria ↓</a><a class="source-dataset" href="./index.html#organizations">Companies &amp; research labs ↗</a><a class="source-dataset" href="./sources.json">Source data (JSON) ↗</a></div>
     </header>
     <section aria-label="From evidence to evaluation" class="method-figures">
       <figure>
-        <a href="./figures/evidence-x3.svg" aria-label="Open full-size figure showing the two sources behind X3"><img src="./figures/evidence-x3.svg" alt="MiniMax M4 figure 22 and Forge V2 figure 2 describe the same prefill and decode scheduling decision. Both support task X3."></a>
-        <figcaption><strong>Two publications, one task.</strong> MiniMax M4 figure 22 and Forge V2 figure 2 describe the same scheduling decision. X3 exposes tool starts and queue state to the scheduler. The judge supplies the actual return times. <a href="./index.html#case-X3">Read X3 ↗</a></figcaption>
+        <a href="./figures/evidence-x3.svg?v=20261212" aria-label="Open full-size figure showing the two sources behind RSI-033"><img src="./figures/evidence-x3.svg?v=20261212" alt="MiniMax M4 figure 22 and Forge V2 figure 2 describe the same prefill and decode scheduling decision. Both support task RSI-033."></a>
+        <figcaption><strong>Two publications, one task.</strong> MiniMax M4 figure 22 and Forge V2 figure 2 both describe how to reallocate inference resources when tools return. <a href="./index.html#case-RSI-033">RSI-033</a> uses observed events to schedule prefill and decode, including the time spent moving requests and cached state.</figcaption>
       </figure>
       <figure>
         <a href="./figures/review-path.svg" aria-label="Open full-size figure of the task review process"><img src="./figures/review-path.svg" alt="Verify the source, check for duplicate mechanisms, profile a reduced workload, replay a patch, calibrate on target hardware, and freeze the release."></a>
@@ -55,7 +55,7 @@
           <p>Introducing Olmicro, the official dated launch article, links the paper. <a href="https://allenai.org/blog/olmicro">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N13">N13</a><span>Appendix H p.53, FLA autotuning on variable-length packs and eight-pack single-GPU run.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-008">RSI-008</a><span><strong>Reduce startup time after moving training to a new GPU type</strong>Appendix H p.53, FLA autotuning on variable-length packs and eight-pack single-GPU run.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="qwen3-8-next">
@@ -69,7 +69,7 @@
           <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2608.30320">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N09">N09</a><span>§2.3, n-gram embeddings and input-conditioned lookup.</span></li><li><a class="spec-id" href="./index.html#case-N10">N10</a><span>§3.1 Optimizer, Implementation paragraph on equal-element sharding and load balance.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-031">RSI-031</a><span><strong>Fetch oversized n-gram embeddings from host memory</strong>§2.3, n-gram embeddings and input-conditioned lookup.</span></li><li><a class="spec-id" href="./index.html#case-RSI-001">RSI-001</a><span><strong>Implement a distributed Muon optimizer</strong>§3.1 Optimizer, Implementation paragraph on equal-element sharding and load balance.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="deepseek-v4-1-flash">
@@ -83,7 +83,7 @@
           <p>Official dated announcement links the report repository. Earliest PDF upload at 05:33:07 UTC on 09-10, arXiv deposit on 09-17. <a href="https://deepseek.com/en/news/deepseek-v4-1-flash/">Date evidence ↗</a></p>
 <p>The model repository already contained the PDF on September 10. The section citations follow the September 17 arXiv version.</p>
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N07">N07</a><span>§§3.2.1–2, Encoder SWA Bounded Replay; approximate state recovery.</span></li><li><a class="spec-id" href="./index.html#case-N08">N08</a><span>§5.2.4, dynamic reconfiguration and coexisting in-flight configurations.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-027">RSI-027</a><span><strong>Rebuild evicted sliding-window state for returning sessions</strong>§§3.2.1–2, Encoder SWA Bounded Replay; approximate state recovery.</span></li><li><a class="spec-id" href="./index.html#case-RSI-019">RSI-019</a><span><strong>Switch teachers and data mixtures during distillation</strong>§5.2.4, dynamic reconfiguration and coexisting in-flight configurations.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="ling-ring-2-6">
@@ -97,7 +97,7 @@
           <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2606.15079">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N11">N11</a><span>§4.1.1 fig. 10, context parallel lightning attention; §4.1.2 varlen kernel fusion.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-002">RSI-002</a><span><strong>Train on a single long sequence across GPUs</strong>§4.1.1 fig. 10, context parallel lightning attention; §4.1.2 varlen kernel fusion.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="longcat-deepresearch">
@@ -111,7 +111,7 @@
           <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2609.36071">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N12">N12</a><span>§§3.1–2 Research Harness / Research Data Construction, figs. 2–3; partial and failed trajectories.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-023">RSI-023</a><span><strong>Reconstruct training samples from parallel tool calls</strong>§§3.1–2 Research Harness / Research Data Construction, figs. 2–3; partial and failed trajectories.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="microsoft-rocket">
@@ -125,7 +125,7 @@
           <p>Date displayed on the official engineering article. <a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-M3">M3</a><span>Numerical precision and Numerical parity, figs. 5–6.</span></li><li><a class="spec-id" href="./index.html#case-M4">M4</a><span>Asynchronous GRPO, figs. 3–4, dispatch to learner with group-tail stragglers.</span></li><li><a class="spec-id" href="./index.html#case-M5">M5</a><span>Weight-transfer paragraph following fig. 4 (two-stage transfer).</span></li><li><a class="spec-id" href="./index.html#case-M6">M6</a><span>Long-running jobs, Fault tolerance (component recovery).</span></li><li><a class="spec-id" href="./index.html#case-M7">M7</a><span>Numerical precision, fig. 5: weights and KV storage formats for MAI Base 2.</span></li><li><a class="spec-id" href="./index.html#case-M8">M8</a><span>Compute resource elasticity and Runtime elasticity, fig. 7.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-010">RSI-010</a><span><strong>Correct policy probability drift between training and inference</strong>Numerical precision and Numerical parity, figs. 5–6.</span></li><li><a class="spec-id" href="./index.html#case-RSI-012">RSI-012</a><span><strong>Bound policy lag in asynchronous reinforcement learning</strong>Asynchronous GRPO, figs. 3–4, dispatch to learner with group-tail stragglers.</span></li><li><a class="spec-id" href="./index.html#case-RSI-009">RSI-009</a><span><strong>Keep rollout workers serving during policy updates</strong>Weight-transfer paragraph following fig. 4 (two-stage transfer).</span></li><li><a class="spec-id" href="./index.html#case-RSI-016">RSI-016</a><span><strong>Prevent duplicate updates after service failures</strong>Long-running jobs, Fault tolerance (component recovery).</span></li><li><a class="spec-id" href="./index.html#case-RSI-026">RSI-026</a><span><strong>Adapt KV cache precision to request load</strong>Numerical precision, fig. 5: weights and KV storage formats for MAI Base 2.</span></li><li><a class="spec-id" href="./index.html#case-RSI-017">RSI-017</a><span><strong>Resize an RL job while training continues</strong>Compute resource elasticity and Runtime elasticity, fig. 7.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="minimax-m4">
@@ -139,7 +139,7 @@
           <p>Earliest commit adding this PDF, 14:37:30 UTC; next revision committed 15:24:58 UTC on the same date. <a href="https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee">Date evidence ↗</a></p>
 <p>The report was first committed on December 3. The reading copy is the later PDF revision from the same day.</p>
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-X1">X1</a><span>§2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput).</span></li><li><a class="spec-id" href="./index.html#case-X2">X2</a><span>§3.3.2 MFlashKV, pp.21–22, fig. 11 timeline.</span></li><li><a class="spec-id" href="./index.html#case-X3">X3</a><span>§6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch.</span></li><li><a class="spec-id" href="./index.html#case-X5">X5</a><span>§6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine.</span></li><li><a class="spec-id" href="./index.html#case-X6">X6</a><span>§6.4.1 pp.48–49, figs. 23–24.</span></li><li><a class="spec-id" href="./index.html#case-X7">X7</a><span>§6.4.2 p.50, fig. 25.</span></li><li><a class="spec-id" href="./index.html#case-X8">X8</a><span>§6.4.2 p.51, fig. 26.</span></li><li><a class="spec-id" href="./index.html#case-X9">X9</a><span>§6.4.2 pp.52–53, Shared Vision Encoder.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-025">RSI-025</a><span><strong>Accelerate long-document generation with sparse attention</strong>§2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput).</span></li><li><a class="spec-id" href="./index.html#case-RSI-024">RSI-024</a><span><strong>Extend the KV cache to SSD for long-context inference</strong>§3.3.2 MFlashKV, pp.21–22, fig. 11 timeline.</span></li><li><a class="spec-id" href="./index.html#case-RSI-033">RSI-033</a><span><strong>Handle bursts of tool results during inference</strong>§6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch.</span></li><li><a class="spec-id" href="./index.html#case-RSI-014">RSI-014</a><span><strong>Migrate unfinished rollouts to available GPUs</strong>§6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine.</span></li><li><a class="spec-id" href="./index.html#case-RSI-020">RSI-020</a><span><strong>Schedule eight teachers with room for two</strong>§6.4.1 pp.48–49, figs. 23–24.</span></li><li><a class="spec-id" href="./index.html#case-RSI-004">RSI-004</a><span><strong>Share prefix computation across branching agent trajectories</strong>§6.4.2 p.50, fig. 25.</span></li><li><a class="spec-id" href="./index.html#case-RSI-005">RSI-005</a><span><strong>Balance expert load during MoE training</strong>§6.4.2 p.51, fig. 26.</span></li><li><a class="spec-id" href="./index.html#case-RSI-022">RSI-022</a><span><strong>Reuse image features across rollout and training</strong>§6.4.2 pp.52–53, Shared Vision Encoder.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="minimax-forge-v2">
@@ -153,7 +153,7 @@
           <p>Official article dateline. <a href="https://www.minimax.io/blog/forge-v2">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-M3">M3</a><span>Training and Inference Systems, Bitwise Alignment paragraphs.</span></li><li><a class="spec-id" href="./index.html#case-M6">M6</a><span>Fault Tolerance and Stability, failure handling and standby capacity.</span></li><li><a class="spec-id" href="./index.html#case-X3">X3</a><span>Predictive Rollout Scheduling, fig. 2.</span></li><li><a class="spec-id" href="./index.html#case-X5">X5</a><span>Fig. 3, Fast MegaEngine and semi-async iteration timeline.</span></li><li><a class="spec-id" href="./index.html#case-X6">X6</a><span>On-demand expert hot-switching, fig. 5.</span></li><li><a class="spec-id" href="./index.html#case-X7">X7</a><span>Tree-MSA, fig. 6, comparison with V1 prefix merging.</span></li><li><a class="spec-id" href="./index.html#case-X8">X8</a><span>Rollout-Driven EPLB, fig. 7.</span></li><li><a class="spec-id" href="./index.html#case-X9">X9</a><span>Shared Vision Encoder, reuse across rollout and trainer.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-010">RSI-010</a><span><strong>Correct policy probability drift between training and inference</strong>Training and Inference Systems, Bitwise Alignment paragraphs.</span></li><li><a class="spec-id" href="./index.html#case-RSI-016">RSI-016</a><span><strong>Prevent duplicate updates after service failures</strong>Fault Tolerance and Stability, failure handling and standby capacity.</span></li><li><a class="spec-id" href="./index.html#case-RSI-033">RSI-033</a><span><strong>Handle bursts of tool results during inference</strong>Predictive Rollout Scheduling, fig. 2.</span></li><li><a class="spec-id" href="./index.html#case-RSI-014">RSI-014</a><span><strong>Migrate unfinished rollouts to available GPUs</strong>Fig. 3, Fast MegaEngine and semi-async iteration timeline.</span></li><li><a class="spec-id" href="./index.html#case-RSI-020">RSI-020</a><span><strong>Schedule eight teachers with room for two</strong>On-demand expert hot-switching, fig. 5.</span></li><li><a class="spec-id" href="./index.html#case-RSI-004">RSI-004</a><span><strong>Share prefix computation across branching agent trajectories</strong>Tree-MSA, fig. 6, comparison with V1 prefix merging.</span></li><li><a class="spec-id" href="./index.html#case-RSI-005">RSI-005</a><span><strong>Balance expert load during MoE training</strong>Rollout-Driven EPLB, fig. 7.</span></li><li><a class="spec-id" href="./index.html#case-RSI-022">RSI-022</a><span><strong>Reuse image features across rollout and training</strong>Shared Vision Encoder, reuse across rollout and trainer.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="mistral-large-4">
@@ -167,7 +167,7 @@
           <p>First report commit at 15:50:36 UTC; revised PDF at 18:30:59 UTC. Initial model repository release was 10-29. <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d">Date evidence ↗</a></p>
 <p>The model repository release was October 29. The report was first committed and then revised on November 2.</p>
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N02">N02</a><span>§4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-018">RSI-018</a><span><strong>Distill the full vocabulary across GPUs</strong>§4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="kimi-k3">
@@ -181,7 +181,7 @@
           <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2607.24653">Date evidence ↗</a></p>
 <p>The first arXiv submission was July 27. The task locators follow the August 7 revision.</p>
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N05">N05</a><span>§5.3.1, Gradient-buffer reuse for non-policy model forwarding.</span></li><li><a class="spec-id" href="./index.html#case-N06">N06</a><span>§5.4.2 speculative verification: state after the last accepted token.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-015">RSI-015</a><span><strong>Share GPU memory between policy training and reference scoring</strong>§5.3.1, Gradient-buffer reuse for non-policy model forwarding.</span></li><li><a class="spec-id" href="./index.html#case-RSI-028">RSI-028</a><span><strong>Restore recurrent state after speculative rejection</strong>§5.4.2 speculative verification: state after the last accepted token.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="nemotron-3-5">
@@ -195,7 +195,7 @@
           <p>Official project page dateline and link to report. The fetched PDF has a later cover date; the earlier PDF bytes have not been established. <a href="https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/">Date evidence ↗</a></p>
 <p>The October 14 project page linked a report. The examined PDF is dated October 27. The bytes of the earlier copy are unconfirmed.</p>
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N06">N06</a><span>§5.4 pp.47–48, table 24 on p.48, ReplaySSM off/on.</span></li><li><a class="spec-id" href="./index.html#case-N14">N14</a><span>§5.3 p.46, hybrid cache checkpoints and missing final intermediate hidden state for the drafter.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-028">RSI-028</a><span><strong>Restore recurrent state after speculative rejection</strong>§5.4 pp.47–48, table 24 on p.48, ReplaySSM off/on.</span></li><li><a class="spec-id" href="./index.html#case-RSI-029">RSI-029</a><span><strong>Resume speculative decoding after a prefix cache hit</strong>§5.3 p.46, hybrid cache checkpoints and missing final intermediate hidden state for the drafter.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="reflection-beam">
@@ -209,7 +209,7 @@
           <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2611.26358">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-M5">M5</a><span>§4.4 Training Service, Weight Distribution.</span></li><li><a class="spec-id" href="./index.html#case-M6">M6</a><span>§4.4 Training Service, Checkpointing and Recovery; §§6.7.4–5.</span></li><li><a class="spec-id" href="./index.html#case-R2">R2</a><span>§4.4 Training Service, Batch Preparation and Packing, fig. 34; §4.4.2 long trajectories.</span></li><li><a class="spec-id" href="./index.html#case-R3">R3</a><span>§4.4 Training Service, Sampling Consistency and Memory Efficiency; §4.4.2 trajectory lengths.</span></li><li><a class="spec-id" href="./index.html#case-R4">R4</a><span>§6.7.3 Asynchronous Checkpointing; §4.4 Training Service, Checkpointing and Recovery.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-009">RSI-009</a><span><strong>Keep rollout workers serving during policy updates</strong>§4.4 Training Service, Weight Distribution.</span></li><li><a class="spec-id" href="./index.html#case-RSI-016">RSI-016</a><span><strong>Prevent duplicate updates after service failures</strong>§4.4 Training Service, Checkpointing and Recovery; §§6.7.4–5.</span></li><li><a class="spec-id" href="./index.html#case-RSI-003">RSI-003</a><span><strong>Balance variable-length training batches across GPUs</strong>§4.4 Training Service, Batch Preparation and Packing, fig. 34; §4.4.2 long trajectories.</span></li><li><a class="spec-id" href="./index.html#case-RSI-011">RSI-011</a><span><strong>Compute policy gradients over the sampled candidate set</strong>§4.4 Training Service, Sampling Consistency and Memory Efficiency; §4.4.2 trajectory lengths.</span></li><li><a class="spec-id" href="./index.html#case-RSI-007">RSI-007</a><span><strong>Save and recover distributed checkpoints asynchronously</strong>§6.7.3 Asynchronous Checkpointing; §4.4 Training Service, Checkpointing and Recovery.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="inkling-2-small">
@@ -223,7 +223,7 @@
           <p>Article dateline and separate 11-12 weights availability update. <a href="https://thinkingmachines.ai/news/inkling-2-small/">Date evidence ↗</a></p>
 <p>The November 5 article describes the RL and sampling systems. The weights update is dated November 12.</p>
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-M3">M3</a><span>Training Inkling 2 Small, RL systems paragraph on NVFP4 training/sampling.</span></li><li><a class="spec-id" href="./index.html#case-M4">M4</a><span>Training Inkling 2 Small, asynchronous RL and rollout-duration quantiles.</span></li><li><a class="spec-id" href="./index.html#case-M5">M5</a><span>Training Inkling 2 Small, GPUDirectRDMA and parallelism-invariant checksum.</span></li><li><a class="spec-id" href="./index.html#case-T1">T1</a><span>Training Inkling 2 Small, low-precision expert layers.</span></li><li><a class="spec-id" href="./index.html#case-T3">T3</a><span>Training Inkling 2 Small, sticky routing and DRAM KV-cache offloading.</span></li><li><a class="spec-id" href="./index.html#case-T4">T4</a><span>Training Inkling 2 Small, RL sampling paragraph specifying graph execution of prefill, draft and verify.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-010">RSI-010</a><span><strong>Correct policy probability drift between training and inference</strong>Training Inkling 2 Small, RL systems paragraph on NVFP4 training/sampling.</span></li><li><a class="spec-id" href="./index.html#case-RSI-012">RSI-012</a><span><strong>Bound policy lag in asynchronous reinforcement learning</strong>Training Inkling 2 Small, asynchronous RL and rollout-duration quantiles.</span></li><li><a class="spec-id" href="./index.html#case-RSI-009">RSI-009</a><span><strong>Keep rollout workers serving during policy updates</strong>Training Inkling 2 Small, GPUDirectRDMA and parallelism-invariant checksum.</span></li><li><a class="spec-id" href="./index.html#case-RSI-006">RSI-006</a><span><strong>Reduce communication for MoE expert outputs</strong>Training Inkling 2 Small, low-precision expert layers.</span></li><li><a class="spec-id" href="./index.html#case-RSI-032">RSI-032</a><span><strong>Resume agent sessions quickly after tool calls</strong>Training Inkling 2 Small, sticky routing and DRAM KV-cache offloading.</span></li><li><a class="spec-id" href="./index.html#case-RSI-030">RSI-030</a><span><strong>Divide GPU memory between CUDA Graphs and the KV cache</strong>Training Inkling 2 Small, RL sampling paragraph specifying graph execution of prefill, draft and verify.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="mimo-v2-6">
@@ -237,12 +237,12 @@
           <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2610.11959">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N03">N03</a><span>§6.2, payload volume, driver memory and Multi-Modal Data.</span></li><li><a class="spec-id" href="./index.html#case-N04">N04</a><span>§6.3 Sample Mixer, figs. 15–16. Fig. 16 is a six-source trace simulation.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-021">RSI-021</a><span><strong>Deliver multimodal trajectories directly to training shards</strong>§6.2, payload volume, driver memory and Multi-Modal Data.</span></li><li><a class="spec-id" href="./index.html#case-RSI-013">RSI-013</a><span><strong>Meet per-source quotas for accepted training samples</strong>§6.3 Sample Mixer, figs. 15–16. Fig. 16 is a six-source trace simulation.</span></li></ul>
       </div>
     </details></div>
       <details class="supporting-index" id="supporting">
         <summary>Supporting records <span>6</span></summary>
-        <p class="section-intro">Three earlier report versions, two companion publications, and an edited partner-day talk transcript. The transcript gives context for X5. Its engineering evidence comes from the M4 report and Forge V2 figure 3.</p>
+        <p class="section-intro">Three earlier report versions, two companion publications, and an edited partner-day talk transcript. The transcript gives context for RSI-014. Its engineering evidence comes from the M4 report and Forge V2 figure 3.</p>
         <div class="source-list" id="supporting-list"><details class="source-row" id="microsoft-mai-base-2">
       <summary><span class="source-lab">Microsoft AI</span>
         <span class="source-name">Frontier Pre-training at Microsoft AI<small>Companion engineering note</small></span>
@@ -254,7 +254,7 @@
           <p>Official article dateline. <a href="https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N10">N10</a><span>Scaling Muon, full-matrix Newton–Schulz and all-to-all resharding.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-001">RSI-001</a><span><strong>Implement a distributed Muon optimizer</strong>Scaling Muon, full-matrix Newton–Schulz and all-to-all resharding.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="minimax-m4-initial">
@@ -268,7 +268,7 @@
           <p>Earliest commit adding this PDF, 14:37:30 UTC; next revision committed 15:24:58 UTC on the same date. <a href="https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-X1">X1</a><span>Initial PDF version; §2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput).</span></li><li><a class="spec-id" href="./index.html#case-X2">X2</a><span>Initial PDF version; §3.3.2 MFlashKV, pp.21–22, fig. 11 timeline.</span></li><li><a class="spec-id" href="./index.html#case-X3">X3</a><span>Initial PDF version; §6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch.</span></li><li><a class="spec-id" href="./index.html#case-X5">X5</a><span>Initial PDF version; §6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine.</span></li><li><a class="spec-id" href="./index.html#case-X6">X6</a><span>Initial PDF version; §6.4.1 pp.48–49, figs. 23–24.</span></li><li><a class="spec-id" href="./index.html#case-X7">X7</a><span>Initial PDF version; §6.4.2 p.50, fig. 25.</span></li><li><a class="spec-id" href="./index.html#case-X8">X8</a><span>Initial PDF version; §6.4.2 p.51, fig. 26.</span></li><li><a class="spec-id" href="./index.html#case-X9">X9</a><span>Initial PDF version; §6.4.2 pp.52–53, Shared Vision Encoder.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-025">RSI-025</a><span><strong>Accelerate long-document generation with sparse attention</strong>Initial PDF version; §2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput).</span></li><li><a class="spec-id" href="./index.html#case-RSI-024">RSI-024</a><span><strong>Extend the KV cache to SSD for long-context inference</strong>Initial PDF version; §3.3.2 MFlashKV, pp.21–22, fig. 11 timeline.</span></li><li><a class="spec-id" href="./index.html#case-RSI-033">RSI-033</a><span><strong>Handle bursts of tool results during inference</strong>Initial PDF version; §6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch.</span></li><li><a class="spec-id" href="./index.html#case-RSI-014">RSI-014</a><span><strong>Migrate unfinished rollouts to available GPUs</strong>Initial PDF version; §6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine.</span></li><li><a class="spec-id" href="./index.html#case-RSI-020">RSI-020</a><span><strong>Schedule eight teachers with room for two</strong>Initial PDF version; §6.4.1 pp.48–49, figs. 23–24.</span></li><li><a class="spec-id" href="./index.html#case-RSI-004">RSI-004</a><span><strong>Share prefix computation across branching agent trajectories</strong>Initial PDF version; §6.4.2 p.50, fig. 25.</span></li><li><a class="spec-id" href="./index.html#case-RSI-005">RSI-005</a><span><strong>Balance expert load during MoE training</strong>Initial PDF version; §6.4.2 p.51, fig. 26.</span></li><li><a class="spec-id" href="./index.html#case-RSI-022">RSI-022</a><span><strong>Reuse image features across rollout and training</strong>Initial PDF version; §6.4.2 pp.52–53, Shared Vision Encoder.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="minimax-partner-day">
@@ -280,9 +280,9 @@
           <a class="paper-link" href="https://m.sohu.com/a/1111065513_553580">Read publication ↗</a>
           <p>Reading copy · 2026-12-06 transcript</p>
           <p>Transcript publisher metadata and dated speech. The transcript is an edited account. <a href="https://m.sohu.com/a/1111065513_553580">Date evidence ↗</a></p>
-<p>X5 takes its engineering evidence from Forge Fig. 3. The English product name behind the phonetic term in this edited Chinese transcript remains unconfirmed.</p>
+<p>RSI-014 takes its engineering evidence from Forge Fig. 3. The English product name behind the phonetic term in this edited Chinese transcript remains unconfirmed.</p>
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-X5">X5</a><span>Passage on moving slow trajectories to a faster inference lane. The transcript’s phonetic term has not been identified with an English product name.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-014">RSI-014</a><span><strong>Migrate unfinished rollouts to available GPUs</strong>Passage on moving slow trajectories to a faster inference lane. The transcript’s phonetic term has not been identified with an English product name.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="mistral-large-4-initial">
@@ -296,7 +296,7 @@
           <p>First report commit at 15:50:36 UTC; revised PDF at 18:30:59 UTC. Initial model repository release was 10-29. <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N02">N02</a><span>First published PDF; §4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-018">RSI-018</a><span><strong>Distill the full vocabulary across GPUs</strong>First published PDF; §4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="kimi-k3-v1">
@@ -310,7 +310,7 @@
           <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2607.24653">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N05">N05</a><span>Prior version, §5.3.1, Gradient-buffer reuse for non-policy model forwarding. The task follows v2.</span></li><li><a class="spec-id" href="./index.html#case-N06">N06</a><span>Prior version, §5.4.2 speculative verification: state after the last accepted token. The task follows v2.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-015">RSI-015</a><span><strong>Share GPU memory between policy training and reference scoring</strong>Prior version, §5.3.1, Gradient-buffer reuse for non-policy model forwarding. The task follows v2.</span></li><li><a class="spec-id" href="./index.html#case-RSI-028">RSI-028</a><span><strong>Restore recurrent state after speculative rejection</strong>Prior version, §5.4.2 speculative verification: state after the last accepted token. The task follows v2.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="inkling-low-precision">
@@ -324,26 +324,26 @@
           <p>Author byline and date on experiment article. <a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-T1">T1</a><span>Quantized communications, fig. 5: combine data movement and MoE layer time.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-RSI-006">RSI-006</a><span><strong>Reduce communication for MoE expert outputs</strong>Quantized communications, fig. 5: combine data movement and MoE layer time.</span></li></ul>
       </div>
     </details></div>
       </details>
     </section>
     <section id="review" class="source-section review-section" aria-labelledby="review-title">
       <div class="section-head"><h2 id="review-title">What reviewers check</h2></div>
-      <p class="section-intro">The report supplies the research problem. The benchmark defines the inputs, resource budget, independent verifier, and conditions for a reproducible score.</p>
+      <p class="section-intro">The publications document the engineering problems. The 11 reproduction tasks compare independent implementations with specified references on the same workload. The 22 open tasks allow new designs and compare them with baselines under the same constraints. Each task card identifies what its reference covers.</p>
       <ol class="review-checks">
         <li><h3>Verify the source</h3><p>Record the authors, publication date and its evidence, reading revision, and exact section, figure, or page. For Mistral Large 4, the API preview and model release preceded the report’s first upload on November 2. <a href="#mistral-large-4">Source record ↗</a></p></li>
-        <li><h3>Identify the mechanism</h3><p>Compare the bottleneck, the signals visible at decision time, and the work that must finish. Reuse a task ID when those match. Forge figure 2 supports X3’s worker-role decision. Figure 3 supports X5’s distinct decision to move a slow trajectory to a faster lane. <a href="#minimax-forge-v2">Source record ↗</a></p></li>
-        <li><h3>Reproduce the bottleneck</h3><p>Reduce the model or device count, profile the workload, and test whether it still stresses the intended resource. X2 needs more KV data than the two cache tiers can hold. Compare it with ample cache and with a workload that leaves no time to overlap reads. <a href="./index.html#case-X2">X2 specification ↗</a></p></li>
-        <li><h3>Challenge the verifier</h3><p>Apply a patch to a clean starter and replay fixed work against an independent reference. Test a strong correct implementation and a plausible shortcut. M3’s incorrect patch forces the target token before scoring it. For token 27, it returns a probability of 100% when the independent reference gives 1.13%. <a href="./evidence/M3.json">CPU run record ↗</a></p></li>
-        <li><h3>Calibrate on target hardware</h3><p>Separate the public, calibration, and final workloads. Interleave runs at least three times by default, check transfer and negative controls, and repeat when noise obscures the result. M3 needs an A100 and an H100, the same weights, and comparisons in both directions. <a href="./index.html#case-M3">M3 specification ↗</a></p></li>
+        <li><h3>Identify the mechanism</h3><p>Compare the bottleneck, the signals available at decision time and the work that must finish. <a href="#minimax-forge-v2">Forge V2</a> figure 2 supports RSI-033, which assigns prefill and decode capacity. Figure 3 supports <a href="./index.html#case-RSI-014">RSI-014</a>, which moves unfinished rollouts to available GPUs.</p></li>
+        <li><h3>Reproduce the bottleneck</h3><p>Check that a smaller workload still stresses the intended resource. In <a href="./index.html#case-RSI-024">RSI-024</a>, keep the decoder and block selector fixed and replace the GPU-initiated SSD backend. Exceed the cache capacity, verify physical reads and generated outputs, and time all sessions to completion.</p></li>
+        <li><h3>Challenge the verifier</h3><p>Use an independent reference to check both a correct implementation and a plausible shortcut. In the <a href="./index.html#case-RSI-010">RSI-010</a> CPU example, a patch forces the target token before scoring it. For token 27, it returns 100% when the reference gives 1.13%. <a href="./evidence/RSI-010.json">CPU run record ↗</a></p></li>
+        <li><h3>Calibrate on target hardware</h3><p>Separate public, calibration and final workloads. Interleave runs at least three times by default and repeat if noise obscures the result. For RSI-010, load identical weights on an A100 and an H100, compare training and decoding probabilities in both directions and check the gradients of a policy update.</p></li>
         <li><h3>Freeze the scoring contract</h3><p>Pin the starter, dependencies, weights, workload, judge, budgets, and thresholds. Record seeds, hardware, raw timings and failure reasons. Stop the clock after the final valid work and outstanding transfers complete. A leaderboard result needs a released task and a measured run on its specified profile.</p></li>
       </ol>
-      <aside class="scope-note"><strong>Where 1.0 stands</strong><p>31 tasks are catalogued proposals, including N10 on the pretraining optimizer. M3 and X2 are the measured RL infrastructure examples with executable public CPU starters. Both still need target-hardware calibration. The catalog version identifies the source snapshot and task specifications.</p></aside>
+      <aside class="scope-note"><strong>Current status</strong><p>The December 12, 2026 task revision uses the December 6 source snapshot. Thirty-one tasks are proposals. Two have CPU examples that check <a href="./evidence/RSI-010.json">probability calculations for RSI-010</a> and <a href="./evidence/RSI-024.json">KV paging for RSI-024</a>. End-to-end training and physical SSD access still need calibration on the target hardware.</p></aside>
     </section>
   </main>
-  <footer><div class="shell footer-inner"><a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Report2RSI</a><span>Catalog 1.0 &nbsp;/&nbsp; 2026-12-06</span><a href="#top">Back to top ↑</a></div></footer>
+  <footer><div class="shell footer-inner"><a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Report2RSI</a><span>Catalog 1.0 &nbsp;/&nbsp; Source snapshot 2026-12-06</span><a href="#top">Back to top ↑</a></div></footer>
   <script src="./source-links.js"></script>
 </body>
 </html>

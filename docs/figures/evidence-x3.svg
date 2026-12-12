@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
-  <title id="title">X3 draws on two MiniMax sources</title>
-  <desc id="desc">MiniMax M4 section 6.4.1, figure 22, and Forge V2 figure 2 describe predictive rollout scheduling. A single benchmark task, X3, asks a scheduler to assign three SGLang workers to prefill or decode. The scheduler observes tool starts, completions, queues and historical durations. The judge holds future tool return times.</desc>
+  <title id="title">RSI-033 draws on two MiniMax sources</title>
+  <desc id="desc">MiniMax M4 section 6.4.1, figure 22, and Forge V2 figure 2 describe predictive rollout scheduling. RSI-033 asks the serving engine to reassign prefill and decode workers as tool results arrive, moving requests and their cached state. The scheduler observes tool starts, completions, queues and historical durations. The judge holds future tool return times.</desc>
   <style>
     .head { font: 650 29px Helvetica, Arial, sans-serif; letter-spacing: -0.7px }
     .name { font: 600 24px Helvetica, Arial, sans-serif; letter-spacing: -0.5px }
@@ -29,12 +29,12 @@
     <circle cx="320" cy="153" r="3.4"/>
     <path d="m315 166 5 8 5-8Z"/>
 
-    <path d="M58 175h524v73H58Z" fill="#fffef9" stroke="#191a17" stroke-width="1.6"/>
-    <path d="M58 175h79v73H58Z" fill="#e44c20"/>
-    <path d="M137 175v73" class="wire"/>
-    <text x="98" y="222" text-anchor="middle" style="font: 600 32px ui-monospace, Menlo, Consolas, monospace">X3</text>
-    <text x="154" y="206" class="name">Schedule prefill and decode</text>
-    <text x="154" y="232" class="caption">Assign roles to three SGLang workers.</text>
+    <path d="M26 175h588v73H26Z" fill="#fffef9" stroke="#191a17" stroke-width="1.6"/>
+    <path d="M26 175h130v73H26Z" fill="#e44c20"/>
+    <path d="M156 175v73" class="wire"/>
+    <text x="91" y="219" text-anchor="middle" style="font: 600 23px ui-monospace, Menlo, Consolas, monospace">RSI-033</text>
+    <text x="174" y="206" class="name">Schedule prefill and decode</text>
+    <text x="174" y="232" class="caption">Move requests and cached KV as roles change.</text>
 
     <path d="M26 275h282m24 0h282" stroke="#a7a89f"/>
     <text x="26" y="303" class="key">SCHEDULER SEES</text>

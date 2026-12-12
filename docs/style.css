@@ -1395,3 +1395,74 @@ html[lang="zh-Hans"] {
     border: 0;
   }
 }
+
+/* Catalog tracks and task export */
+.catalog-tools,
+.track-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.catalog-tools {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.track-buttons button {
+  font: 500 13px/1.4 var(--sans);
+  border: 1px solid var(--rule);
+  padding: 7px 11px;
+  background: var(--surface);
+}
+.track-buttons button:hover { border-color: var(--rust); }
+.track-buttons span {
+  font: 11px var(--mono);
+  margin-left: 8px;
+  opacity: .8;
+}
+.track-buttons [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+#export-prompts { padding: 6px 0; }
+#export-prompts:disabled { opacity: .5; cursor: default; }
+.registry td:first-child { white-space: nowrap; }
+.task-track {
+  display: block;
+  margin-top: 4px;
+  font: 11px/1.4 var(--mono);
+  letter-spacing: normal;
+  color: #30654d;
+}
+.task-track.reproduction { color: var(--rust); }
+.detail-source { overflow-wrap: anywhere; }
+#detail-body .detail-text { white-space: pre-line; }
+@media (max-width: 680px) {
+  .track-buttons {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .track-buttons button {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  .track-buttons span { font-size: 10px; margin-left: 4px; }
+  .catalog-tools { margin-bottom: 6px; }
+  .catalog-tools .download { margin-left: auto; }
+  .select-field { min-width: 0; flex: 1 1 0; }
+  .select-field select { min-width: 0; text-overflow: ellipsis; }
+  .registry td { vertical-align: top; }
+  .registry .claim-link { padding: 0; }
+  .task-track { font-size: 10px; }
+}
+@media (max-width: 500px) {
+  .registry td:first-child { font-size: 10px; }
+  .registry td:nth-child(2) { line-height: 1.42; }
+  .task-track { font-family: var(--sans); }
+  .registry tr > :nth-child(4) { display: none; }
+  .registry td:nth-child(2) { overflow-wrap: anywhere; }
+  .status { white-space: normal; }
+}

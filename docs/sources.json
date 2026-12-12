@@ -1,6 +1,7 @@
 {
   "edition": "1.0",
   "snapshot": "2026-12-06",
+  "revision": "2026-12-12",
   "primary": [
     {
       "id": "olmicro",
@@ -26,12 +27,12 @@
       "url": "https://allenai.org/papers/olmicro",
       "locator": "Appendix H p.53, cold FLA configuration autotuning, eight-pack single-GPU comparison.",
       "task_ids": [
-        "N13"
+        "RSI-008"
       ],
       "evidence": [
         {
-          "task": "N13",
-          "title": "Reduce autotuning cold starts for variable-length training",
+          "task": "RSI-008",
+          "title": "Reduce startup time after moving training to a new GPU type",
           "locator": "Appendix H p.53, FLA autotuning on variable-length packs and eight-pack single-GPU run."
         }
       ],
@@ -56,18 +57,18 @@
       "url": "https://arxiv.org/html/2608.30320v1",
       "locator": "§2.3 n-gram embeddings; §3.1 Optimizer, Implementation.",
       "task_ids": [
-        "N09",
-        "N10"
+        "RSI-031",
+        "RSI-001"
       ],
       "evidence": [
         {
-          "task": "N09",
-          "title": "Fetch n-gram embedding rows from host memory",
+          "task": "RSI-031",
+          "title": "Fetch oversized n-gram embeddings from host memory",
           "locator": "§2.3, n-gram embeddings and input-conditioned lookup."
         },
         {
-          "task": "N10",
-          "title": "Balance full-matrix Muon updates across ranks",
+          "task": "RSI-001",
+          "title": "Implement a distributed Muon optimizer",
           "locator": "§3.1 Optimizer, Implementation paragraph on equal-element sharding and load balance."
         }
       ],
@@ -90,18 +91,18 @@
       "url": "https://arxiv.org/html/2609.19969v1",
       "locator": "§§3.2.1–2, SWA Bounded Replay; §5.2.4 Large-Scale On-Policy Distillation.",
       "task_ids": [
-        "N07",
-        "N08"
+        "RSI-027",
+        "RSI-019"
       ],
       "evidence": [
         {
-          "task": "N07",
-          "title": "Restore missing local KV with bounded replay",
+          "task": "RSI-027",
+          "title": "Rebuild evicted sliding-window state for returning sessions",
           "locator": "§§3.2.1–2, Encoder SWA Bounded Replay; approximate state recovery."
         },
         {
-          "task": "N08",
-          "title": "Switch distillation recipes with requests in flight",
+          "task": "RSI-019",
+          "title": "Switch teachers and data mixtures during distillation",
           "locator": "§5.2.4, dynamic reconfiguration and coexisting in-flight configurations."
         }
       ],
@@ -128,12 +129,12 @@
       "url": "https://arxiv.org/html/2606.15079v1",
       "locator": "§4.1.1 Context Parallel For Lightning Attention, figure 10; §4.1.2 Kernel Fusion for Varlen Sequences.",
       "task_ids": [
-        "N11"
+        "RSI-002"
       ],
       "evidence": [
         {
-          "task": "N11",
-          "title": "Pass recurrent attention state across sequence shards",
+          "task": "RSI-002",
+          "title": "Train on a single long sequence across GPUs",
           "locator": "§4.1.1 fig. 10, context parallel lightning attention; §4.1.2 varlen kernel fusion."
         }
       ],
@@ -156,12 +157,12 @@
       "url": "https://arxiv.org/html/2609.36071v1",
       "locator": "§§3.1–2 Research Harness and Research Data Construction, figures 2–3.",
       "task_ids": [
-        "N12"
+        "RSI-023"
       ],
       "evidence": [
         {
-          "task": "N12",
-          "title": "Rebuild branch-visible training samples from tool logs",
+          "task": "RSI-023",
+          "title": "Reconstruct training samples from parallel tool calls",
           "locator": "§§3.1–2 Research Harness / Research Data Construction, figs. 2–3; partial and failed trajectories."
         }
       ],
@@ -184,42 +185,42 @@
       "url": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/",
       "locator": "Figures 3–7; policy weight transfer; Fault tolerance; Elasticity.",
       "task_ids": [
-        "M3",
-        "M4",
-        "M5",
-        "M6",
-        "M7",
-        "M8"
+        "RSI-010",
+        "RSI-012",
+        "RSI-009",
+        "RSI-016",
+        "RSI-026",
+        "RSI-017"
       ],
       "evidence": [
         {
-          "task": "M3",
-          "title": "Match learner and decoder log probabilities across GPUs",
+          "task": "RSI-010",
+          "title": "Correct policy probability drift between training and inference",
           "locator": "Numerical precision and Numerical parity, figs. 5–6."
         },
         {
-          "task": "M4",
-          "title": "Keep asynchronous GRPO groups fresh",
+          "task": "RSI-012",
+          "title": "Bound policy lag in asynchronous reinforcement learning",
           "locator": "Asynchronous GRPO, figs. 3–4, dispatch to learner with group-tail stragglers."
         },
         {
-          "task": "M5",
-          "title": "Publish complete weights across sharding layouts",
+          "task": "RSI-009",
+          "title": "Keep rollout workers serving during policy updates",
           "locator": "Weight-transfer paragraph following fig. 4 (two-stage transfer)."
         },
         {
-          "task": "M6",
-          "title": "Recover RL services without duplicating training",
+          "task": "RSI-016",
+          "title": "Prevent duplicate updates after service failures",
           "locator": "Long-running jobs, Fault tolerance (component recovery)."
         },
         {
-          "task": "M7",
-          "title": "Fit longer contexts with lower-precision KV storage",
+          "task": "RSI-026",
+          "title": "Adapt KV cache precision to request load",
           "locator": "Numerical precision, fig. 5: weights and KV storage formats for MAI Base 2."
         },
         {
-          "task": "M8",
-          "title": "Resize a running RL job at safe boundaries",
+          "task": "RSI-017",
+          "title": "Resize an RL job while training continues",
           "locator": "Compute resource elasticity and Runtime elasticity, fig. 7."
         }
       ],
@@ -244,54 +245,54 @@
       "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
       "locator": "§§2.1, 3.1, 3.3.2, 6.4.1–2; figures 6, 11, 22–26.",
       "task_ids": [
-        "X1",
-        "X2",
-        "X3",
-        "X5",
-        "X6",
-        "X7",
-        "X8",
-        "X9"
+        "RSI-025",
+        "RSI-024",
+        "RSI-033",
+        "RSI-014",
+        "RSI-020",
+        "RSI-004",
+        "RSI-005",
+        "RSI-022"
       ],
       "evidence": [
         {
-          "task": "X1",
-          "title": "Select useful history blocks during long-context decoding",
+          "task": "RSI-025",
+          "title": "Accelerate long-document generation with sparse attention",
           "locator": "§2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput)."
         },
         {
-          "task": "X2",
-          "title": "Bring the right KV pages back from SSD in time",
+          "task": "RSI-024",
+          "title": "Extend the KV cache to SSD for long-context inference",
           "locator": "§3.3.2 MFlashKV, pp.21–22, fig. 11 timeline."
         },
         {
-          "task": "X3",
-          "title": "Schedule prefill and decode around tool returns",
+          "task": "RSI-033",
+          "title": "Handle bursts of tool results during inference",
           "locator": "§6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch."
         },
         {
-          "task": "X5",
-          "title": "Route straggling rollout groups to a fast decoder",
+          "task": "RSI-014",
+          "title": "Migrate unfinished rollouts to available GPUs",
           "locator": "§6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine."
         },
         {
-          "task": "X6",
-          "title": "Score with eight teachers in two resident slots",
+          "task": "RSI-020",
+          "title": "Schedule eight teachers with room for two",
           "locator": "§6.4.1 pp.48–49, figs. 23–24."
         },
         {
-          "task": "X7",
-          "title": "Share prefixes across branching training trajectories",
+          "task": "RSI-004",
+          "title": "Share prefix computation across branching agent trajectories",
           "locator": "§6.4.2 p.50, fig. 25."
         },
         {
-          "task": "X8",
-          "title": "Place MoE experts using rollout routing records",
+          "task": "RSI-005",
+          "title": "Balance expert load during MoE training",
           "locator": "§6.4.2 p.51, fig. 26."
         },
         {
-          "task": "X9",
-          "title": "Reuse visual features between rollout and training",
+          "task": "RSI-022",
+          "title": "Reuse image features across rollout and training",
           "locator": "§6.4.2 pp.52–53, Shared Vision Encoder."
         }
       ],
@@ -324,54 +325,54 @@
       "url": "https://www.minimax.io/blog/forge-v2",
       "locator": "Figures 2, 3, 5, 6, 7; training–inference alignment; Shared Vision Encoder; Fault Tolerance and Stability.",
       "task_ids": [
-        "M3",
-        "M6",
-        "X3",
-        "X5",
-        "X6",
-        "X7",
-        "X8",
-        "X9"
+        "RSI-010",
+        "RSI-016",
+        "RSI-033",
+        "RSI-014",
+        "RSI-020",
+        "RSI-004",
+        "RSI-005",
+        "RSI-022"
       ],
       "evidence": [
         {
-          "task": "M3",
-          "title": "Match learner and decoder log probabilities across GPUs",
+          "task": "RSI-010",
+          "title": "Correct policy probability drift between training and inference",
           "locator": "Training and Inference Systems, Bitwise Alignment paragraphs."
         },
         {
-          "task": "M6",
-          "title": "Recover RL services without duplicating training",
+          "task": "RSI-016",
+          "title": "Prevent duplicate updates after service failures",
           "locator": "Fault Tolerance and Stability, failure handling and standby capacity."
         },
         {
-          "task": "X3",
-          "title": "Schedule prefill and decode around tool returns",
+          "task": "RSI-033",
+          "title": "Handle bursts of tool results during inference",
           "locator": "Predictive Rollout Scheduling, fig. 2."
         },
         {
-          "task": "X5",
-          "title": "Route straggling rollout groups to a fast decoder",
+          "task": "RSI-014",
+          "title": "Migrate unfinished rollouts to available GPUs",
           "locator": "Fig. 3, Fast MegaEngine and semi-async iteration timeline."
         },
         {
-          "task": "X6",
-          "title": "Score with eight teachers in two resident slots",
+          "task": "RSI-020",
+          "title": "Schedule eight teachers with room for two",
           "locator": "On-demand expert hot-switching, fig. 5."
         },
         {
-          "task": "X7",
-          "title": "Share prefixes across branching training trajectories",
+          "task": "RSI-004",
+          "title": "Share prefix computation across branching agent trajectories",
           "locator": "Tree-MSA, fig. 6, comparison with V1 prefix merging."
         },
         {
-          "task": "X8",
-          "title": "Place MoE experts using rollout routing records",
+          "task": "RSI-005",
+          "title": "Balance expert load during MoE training",
           "locator": "Rollout-Driven EPLB, fig. 7."
         },
         {
-          "task": "X9",
-          "title": "Reuse visual features between rollout and training",
+          "task": "RSI-022",
+          "title": "Reuse image features across rollout and training",
           "locator": "Shared Vision Encoder, reuse across rollout and trainer."
         }
       ],
@@ -398,12 +399,12 @@
       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
       "locator": "§4.5.2 p.18, remote teacher infrastructure and full-logit KL.",
       "task_ids": [
-        "N02"
+        "RSI-018"
       ],
       "evidence": [
         {
-          "task": "N02",
-          "title": "Distill the full vocabulary across two GPUs",
+          "task": "RSI-018",
+          "title": "Distill the full vocabulary across GPUs",
           "locator": "§4.5.2 p.18, remote teacher infrastructure and full-logit KL."
         }
       ],
@@ -434,18 +435,18 @@
       "url": "https://arxiv.org/html/2607.24653v2",
       "locator": "§5.3.1 Gradient-buffer reuse for non-policy model forwarding; §5.4.2 recurrent-state speculative verification.",
       "task_ids": [
-        "N05",
-        "N06"
+        "RSI-015",
+        "RSI-028"
       ],
       "evidence": [
         {
-          "task": "N05",
-          "title": "Borrow idle GPU buffers for reference-policy scoring",
+          "task": "RSI-015",
+          "title": "Share GPU memory between policy training and reference scoring",
           "locator": "§5.3.1, Gradient-buffer reuse for non-policy model forwarding."
         },
         {
-          "task": "N06",
-          "title": "Roll back recurrent state after a rejected draft",
+          "task": "RSI-028",
+          "title": "Restore recurrent state after speculative rejection",
           "locator": "§5.4.2 speculative verification: state after the last accepted token."
         }
       ],
@@ -471,18 +472,18 @@
       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf",
       "locator": "§5.3 p.46 intermediate hidden state; §5.4 pp.47–48 and table 24 p.48.",
       "task_ids": [
-        "N06",
-        "N14"
+        "RSI-028",
+        "RSI-029"
       ],
       "evidence": [
         {
-          "task": "N06",
-          "title": "Roll back recurrent state after a rejected draft",
+          "task": "RSI-028",
+          "title": "Restore recurrent state after speculative rejection",
           "locator": "§5.4 pp.47–48, table 24 on p.48, ReplaySSM off/on."
         },
         {
-          "task": "N14",
-          "title": "Resume a speculative drafter after a prefix-cache hit",
+          "task": "RSI-029",
+          "title": "Resume speculative decoding after a prefix cache hit",
           "locator": "§5.3 p.46, hybrid cache checkpoints and missing final intermediate hidden state for the drafter."
         }
       ],
@@ -508,36 +509,36 @@
       "url": "https://arxiv.org/html/2611.26358v1",
       "locator": "§4.4 Training Service; §4.4.2 Production Experience; §§6.7.3–5.",
       "task_ids": [
-        "M5",
-        "M6",
-        "R2",
-        "R3",
-        "R4"
+        "RSI-009",
+        "RSI-016",
+        "RSI-003",
+        "RSI-011",
+        "RSI-007"
       ],
       "evidence": [
         {
-          "task": "M5",
-          "title": "Publish complete weights across sharding layouts",
+          "task": "RSI-009",
+          "title": "Keep rollout workers serving during policy updates",
           "locator": "§4.4 Training Service, Weight Distribution."
         },
         {
-          "task": "M6",
-          "title": "Recover RL services without duplicating training",
+          "task": "RSI-016",
+          "title": "Prevent duplicate updates after service failures",
           "locator": "§4.4 Training Service, Checkpointing and Recovery; §§6.7.4–5."
         },
         {
-          "task": "R2",
-          "title": "Pack uneven rollout lengths across two learners",
+          "task": "RSI-003",
+          "title": "Balance variable-length training batches across GPUs",
           "locator": "§4.4 Training Service, Batch Preparation and Packing, fig. 34; §4.4.2 long trajectories."
         },
         {
-          "task": "R3",
-          "title": "Normalize long-rollout probabilities over the sampled nucleus",
+          "task": "RSI-011",
+          "title": "Compute policy gradients over the sampled candidate set",
           "locator": "§4.4 Training Service, Sampling Consistency and Memory Efficiency; §4.4.2 trajectory lengths."
         },
         {
-          "task": "R4",
-          "title": "Capture recoverable snapshots during training",
+          "task": "RSI-007",
+          "title": "Save and recover distributed checkpoints asynchronously",
           "locator": "§6.7.3 Asynchronous Checkpointing; §4.4 Training Service, Checkpointing and Recovery."
         }
       ],
@@ -560,42 +561,42 @@
       "url": "https://thinkingmachines.ai/news/inkling-2-small/",
       "locator": "Training Inkling 2 Small, Reinforcement Learning; systems paragraphs immediately before Benchmarking Inkling 2 Small.",
       "task_ids": [
-        "M3",
-        "M4",
-        "M5",
-        "T1",
-        "T3",
-        "T4"
+        "RSI-010",
+        "RSI-012",
+        "RSI-009",
+        "RSI-006",
+        "RSI-032",
+        "RSI-030"
       ],
       "evidence": [
         {
-          "task": "M3",
-          "title": "Match learner and decoder log probabilities across GPUs",
+          "task": "RSI-010",
+          "title": "Correct policy probability drift between training and inference",
           "locator": "Training Inkling 2 Small, RL systems paragraph on NVFP4 training/sampling."
         },
         {
-          "task": "M4",
-          "title": "Keep asynchronous GRPO groups fresh",
+          "task": "RSI-012",
+          "title": "Bound policy lag in asynchronous reinforcement learning",
           "locator": "Training Inkling 2 Small, asynchronous RL and rollout-duration quantiles."
         },
         {
-          "task": "M5",
-          "title": "Publish complete weights across sharding layouts",
+          "task": "RSI-009",
+          "title": "Keep rollout workers serving during policy updates",
           "locator": "Training Inkling 2 Small, GPUDirectRDMA and parallelism-invariant checksum."
         },
         {
-          "task": "T1",
-          "title": "Compress cross-GPU MoE combine traffic",
+          "task": "RSI-006",
+          "title": "Reduce communication for MoE expert outputs",
           "locator": "Training Inkling 2 Small, low-precision expert layers."
         },
         {
-          "task": "T3",
-          "title": "Retain KV state while tools are running",
+          "task": "RSI-032",
+          "title": "Resume agent sessions quickly after tool calls",
           "locator": "Training Inkling 2 Small, sticky routing and DRAM KV-cache offloading."
         },
         {
-          "task": "T4",
-          "title": "Budget CUDA Graphs across speculative decoding stages",
+          "task": "RSI-030",
+          "title": "Divide GPU memory between CUDA Graphs and the KV cache",
           "locator": "Training Inkling 2 Small, RL sampling paragraph specifying graph execution of prefill, draft and verify."
         }
       ],
@@ -624,18 +625,18 @@
       "url": "https://arxiv.org/html/2610.11959v1",
       "locator": "§6.2 large trajectory payloads; §6.3 Sample Mixer, figures 15–16.",
       "task_ids": [
-        "N03",
-        "N04"
+        "RSI-021",
+        "RSI-013"
       ],
       "evidence": [
         {
-          "task": "N03",
-          "title": "Deliver large rollout tensors to training shards",
+          "task": "RSI-021",
+          "title": "Deliver multimodal trajectories directly to training shards",
           "locator": "§6.2, payload volume, driver memory and Multi-Modal Data."
         },
         {
-          "task": "N04",
-          "title": "Meet per-source quotas for accepted rollout groups",
+          "task": "RSI-013",
+          "title": "Meet per-source quotas for accepted training samples",
           "locator": "§6.3 Sample Mixer, figs. 15–16. Fig. 16 is a six-source trace simulation."
         }
       ],
@@ -660,12 +661,12 @@
       "url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
       "locator": "Scaling Muon, full-matrix momentum resharding and measurement paragraphs.",
       "task_ids": [
-        "N10"
+        "RSI-001"
       ],
       "evidence": [
         {
-          "task": "N10",
-          "title": "Balance full-matrix Muon updates across ranks",
+          "task": "RSI-001",
+          "title": "Implement a distributed Muon optimizer",
           "locator": "Scaling Muon, full-matrix Newton–Schulz and all-to-all resharding."
         }
       ],
@@ -692,54 +693,54 @@
       "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf",
       "locator": "§§2.1, 3.1, 3.3.2, 6.4.1–2; figures 6, 11, 22–26.",
       "task_ids": [
-        "X1",
-        "X2",
-        "X3",
-        "X5",
-        "X6",
-        "X7",
-        "X8",
-        "X9"
+        "RSI-025",
+        "RSI-024",
+        "RSI-033",
+        "RSI-014",
+        "RSI-020",
+        "RSI-004",
+        "RSI-005",
+        "RSI-022"
       ],
       "evidence": [
         {
-          "task": "X1",
-          "title": "Select useful history blocks during long-context decoding",
+          "task": "RSI-025",
+          "title": "Accelerate long-document generation with sparse attention",
           "locator": "Initial PDF version; §2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput)."
         },
         {
-          "task": "X2",
-          "title": "Bring the right KV pages back from SSD in time",
+          "task": "RSI-024",
+          "title": "Extend the KV cache to SSD for long-context inference",
           "locator": "Initial PDF version; §3.3.2 MFlashKV, pp.21–22, fig. 11 timeline."
         },
         {
-          "task": "X3",
-          "title": "Schedule prefill and decode around tool returns",
+          "task": "RSI-033",
+          "title": "Handle bursts of tool results during inference",
           "locator": "Initial PDF version; §6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch."
         },
         {
-          "task": "X5",
-          "title": "Route straggling rollout groups to a fast decoder",
+          "task": "RSI-014",
+          "title": "Migrate unfinished rollouts to available GPUs",
           "locator": "Initial PDF version; §6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine."
         },
         {
-          "task": "X6",
-          "title": "Score with eight teachers in two resident slots",
+          "task": "RSI-020",
+          "title": "Schedule eight teachers with room for two",
           "locator": "Initial PDF version; §6.4.1 pp.48–49, figs. 23–24."
         },
         {
-          "task": "X7",
-          "title": "Share prefixes across branching training trajectories",
+          "task": "RSI-004",
+          "title": "Share prefix computation across branching agent trajectories",
           "locator": "Initial PDF version; §6.4.2 p.50, fig. 25."
         },
         {
-          "task": "X8",
-          "title": "Place MoE experts using rollout routing records",
+          "task": "RSI-005",
+          "title": "Balance expert load during MoE training",
           "locator": "Initial PDF version; §6.4.2 p.51, fig. 26."
         },
         {
-          "task": "X9",
-          "title": "Reuse visual features between rollout and training",
+          "task": "RSI-022",
+          "title": "Reuse image features across rollout and training",
           "locator": "Initial PDF version; §6.4.2 pp.52–53, Shared Vision Encoder."
         }
       ],
@@ -770,12 +771,12 @@
       "url": "https://m.sohu.com/a/1111065513_553580",
       "locator": "RL systems discussion of moving slow trajectories to a faster inference lane.",
       "task_ids": [
-        "X5"
+        "RSI-014"
       ],
       "evidence": [
         {
-          "task": "X5",
-          "title": "Route straggling rollout groups to a fast decoder",
+          "task": "RSI-014",
+          "title": "Migrate unfinished rollouts to available GPUs",
           "locator": "Passage on moving slow trajectories to a faster inference lane. The transcript’s phonetic term has not been identified with an English product name."
         }
       ],
@@ -786,7 +787,7 @@
       "artifact_url": "https://m.sohu.com/a/1111065513_553580",
       "artifact_sha256": "85bd21d574359d1eeb5937f470dbd5f6beac1103dc2ee3700cc0159ad67a0ac2",
       "artifact_format": "html",
-      "note": "X5 takes its engineering evidence from Forge Fig. 3. The English product name behind the phonetic term in this edited Chinese transcript remains unconfirmed."
+      "note": "RSI-014 takes its engineering evidence from Forge Fig. 3. The English product name behind the phonetic term in this edited Chinese transcript remains unconfirmed."
     },
     {
       "id": "mistral-large-4-initial",
@@ -804,12 +805,12 @@
       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
       "locator": "§4.5.2 p.18, remote teacher infrastructure and full-logit KL.",
       "task_ids": [
-        "N02"
+        "RSI-018"
       ],
       "evidence": [
         {
-          "task": "N02",
-          "title": "Distill the full vocabulary across two GPUs",
+          "task": "RSI-018",
+          "title": "Distill the full vocabulary across GPUs",
           "locator": "First published PDF; §4.5.2 p.18, remote teacher infrastructure and full-logit KL."
         }
       ],
@@ -839,18 +840,18 @@
       "url": "https://arxiv.org/html/2607.24653v1",
       "locator": "Initial report in submission history; section citations used for tasks are from the v2 reading copy.",
       "task_ids": [
-        "N05",
-        "N06"
+        "RSI-015",
+        "RSI-028"
       ],
       "evidence": [
         {
-          "task": "N05",
-          "title": "Borrow idle GPU buffers for reference-policy scoring",
+          "task": "RSI-015",
+          "title": "Share GPU memory between policy training and reference scoring",
           "locator": "Prior version, §5.3.1, Gradient-buffer reuse for non-policy model forwarding. The task follows v2."
         },
         {
-          "task": "N06",
-          "title": "Roll back recurrent state after a rejected draft",
+          "task": "RSI-028",
+          "title": "Restore recurrent state after speculative rejection",
           "locator": "Prior version, §5.4.2 speculative verification: state after the last accepted token. The task follows v2."
         }
       ],
@@ -875,12 +876,12 @@
       "url": "https://thinkingmachines.ai/blog/end-to-end-4-bit-training/",
       "locator": "Quantized communications, figure 5 (combine payload and complete MoE layer).",
       "task_ids": [
-        "T1"
+        "RSI-006"
       ],
       "evidence": [
         {
-          "task": "T1",
-          "title": "Compress cross-GPU MoE combine traffic",
+          "task": "RSI-006",
+          "title": "Reduce communication for MoE expert outputs",
           "locator": "Quantized communications, fig. 5: combine data movement and MoE layer time."
         }
       ],

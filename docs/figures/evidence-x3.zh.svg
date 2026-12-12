@@ -1,6 +1,6 @@
 <svg xml:lang="zh-Hans" xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
-  <title id="title">X3 的两份 MiniMax 来源</title>
-  <desc id="desc">MiniMax M4 第 6.4.1 节图 22 与 Forge V2 图 2 描述相同的预测式调度。X3 要求为三个 SGLang 工作进程分配预填充或解码角色。调度器依据工具启动、完成事件、队列和历史耗时做出决策，裁判掌握工具实际返回时刻。</desc>
+  <title id="title">RSI-033 的两份 MiniMax 来源</title>
+  <desc id="desc">MiniMax M4 第 6.4.1 节图 22 与 Forge V2 图 2 描述相同的预测式调度。RSI-033 要求在工具结果集中返回时调配预填充与解码资源，交接请求并迁移缓存。调度器依据工具启动、完成事件、队列和历史耗时做出决策，裁判掌握工具实际返回时刻。</desc>
   <style>
     .head { font: 650 29px "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -0.7px }
     .name { font: 600 24px "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -0.5px }
@@ -29,12 +29,12 @@
     <circle cx="320" cy="153" r="3.4"/>
     <path d="m315 166 5 8 5-8Z"/>
 
-    <path d="M58 175h524v73H58Z" fill="#fffef9" stroke="#191a17" stroke-width="1.6"/>
-    <path d="M58 175h79v73H58Z" fill="#e44c20"/>
-    <path d="M137 175v73" class="wire"/>
-    <text x="98" y="222" text-anchor="middle" style="font: 600 32px ui-monospace, Menlo, Consolas, monospace">X3</text>
-    <text x="154" y="206" class="name">分配预填充与解码资源</text>
-    <text x="154" y="232" class="caption">为三个 SGLang 工作进程分配角色。</text>
+    <path d="M26 175h588v73H26Z" fill="#fffef9" stroke="#191a17" stroke-width="1.6"/>
+    <path d="M26 175h130v73H26Z" fill="#e44c20"/>
+    <path d="M156 175v73" class="wire"/>
+    <text x="91" y="219" text-anchor="middle" style="font: 600 23px ui-monospace, Menlo, Consolas, monospace">RSI-033</text>
+    <text x="174" y="206" class="name">分配预填充与解码资源</text>
+    <text x="174" y="232" class="caption">切换角色，交接请求并迁移缓存。</text>
 
     <path d="M26 275h282m24 0h282" stroke="#a7a89f"/>
     <text x="26" y="303" class="key">调度器可见</text>

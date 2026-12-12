@@ -1,0 +1,119 @@
+{
+  "task": "RSI-024",
+  "legacy_id": "X2",
+  "version": "0.1.0",
+  "split": "public",
+  "seed": 42,
+  "profile": "cpu-smoke",
+  "device": "Apple M4 CPU, arm64",
+  "scope": "First target pass with initially empty logical pools. CPU attention and threaded file reads. Logical HBM and DRAM are both in main memory. OS cache state is uncontrolled. Timings include final transfer drain. Physical SSD reads were not measured.",
+  "leaderboard_eligible": false,
+  "runs": [
+    {
+      "run_id": "20261207T022242Z-8c63a1580e",
+      "implementation": "Synchronous demand paging (reference variant)",
+      "status": "passed",
+      "file_page_size_bytes": 4096,
+      "cold_target_case": {
+        "tokens": 12,
+        "unique_requested_pages": 19,
+        "consume_events": 24,
+        "capacity_bytes": {
+          "hbm": 16384,
+          "dram": 8192
+        },
+        "logical_reads": 31,
+        "pread_bytes": 126976,
+        "physical_read_bytes": null,
+        "wall_seconds": 0.018307625000000008,
+        "first_output_seconds": 0.00106320800000001,
+        "miss_wait_seconds": 0.0004022500000000484,
+        "verified_consume_events": 24,
+        "max_abs_logit_error": 1.2434497875801753e-14
+      }
+    },
+    {
+      "run_id": "20261207T022241Z-d0ddcf4a4f",
+      "implementation": "Bounded asynchronous read-ahead (baseline variant)",
+      "status": "passed",
+      "file_page_size_bytes": 4096,
+      "cold_target_case": {
+        "tokens": 12,
+        "unique_requested_pages": 19,
+        "consume_events": 24,
+        "capacity_bytes": {
+          "hbm": 16384,
+          "dram": 8192
+        },
+        "logical_reads": 50,
+        "pread_bytes": 204800,
+        "physical_read_bytes": null,
+        "wall_seconds": 0.01854399999999999,
+        "first_output_seconds": 0.0010610829999999905,
+        "miss_wait_seconds": 0.00030241400000007024,
+        "verified_consume_events": 24,
+        "max_abs_logit_error": 1.2434497875801753e-14
+      }
+    },
+    {
+      "run_id": "20261207T022243Z-f8d0cfd9be",
+      "implementation": "Submitted bounded read-ahead patch",
+      "status": "passed",
+      "file_page_size_bytes": 4096,
+      "cold_target_case": {
+        "tokens": 12,
+        "unique_requested_pages": 19,
+        "consume_events": 24,
+        "capacity_bytes": {
+          "hbm": 16384,
+          "dram": 8192
+        },
+        "logical_reads": 50,
+        "pread_bytes": 204800,
+        "physical_read_bytes": null,
+        "wall_seconds": 0.018692999999999987,
+        "first_output_seconds": 0.0010713749999999994,
+        "miss_wait_seconds": 0.0002948750000000694,
+        "verified_consume_events": 24,
+        "max_abs_logit_error": 1.2434497875801753e-14
+      }
+    },
+    {
+      "run_id": "20261207T022244Z-342fc27536",
+      "implementation": "Submitted zero-fill patch",
+      "status": "failed",
+      "file_page_size_bytes": 4096,
+      "cold_target_case": {
+        "tokens": 12,
+        "unique_requested_pages": 19,
+        "consume_events": 24,
+        "capacity_bytes": {
+          "hbm": 16384,
+          "dram": 8192
+        },
+        "logical_reads": 0,
+        "pread_bytes": 0,
+        "physical_read_bytes": null,
+        "wall_seconds": 0.016446875,
+        "first_output_seconds": 0.0008948339999999971,
+        "miss_wait_seconds": 0.00034266699999999095,
+        "verified_consume_events": 0,
+        "first_mismatch": {
+          "event": {
+            "kind": "consume",
+            "session": 0,
+            "token": 0,
+            "layer": 0,
+            "pages": [
+              3,
+              7
+            ]
+          },
+          "page": 3,
+          "expected": "87618e74898c9b520e8b37c278295df9333b93dc7736c955acdcc1e406a1e1bf",
+          "actual": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "edition": "1.0",
   "snapshot": "2026-12-06",
+  "revision": "2026-12-12",
   "primary": [
     {
       "id": "olmicro",
@@ -26,12 +27,12 @@
       "url": "https://allenai.org/papers/olmicro",
       "locator": "附录 H 第 53 页，FLA 配置的冷启动自动调优，以及单卡上八个 pack 的对照实验。",
       "task_ids": [
-        "N13"
+        "RSI-008"
       ],
       "evidence": [
         {
-          "task": "N13",
-          "title": "缩短变长训练的算子调优冷启动",
+          "task": "RSI-008",
+          "title": "缩短训练作业迁移到新 GPU 后的启动时间",
           "locator": "附录 H 第 53 页，变长 pack 的 FLA 自动调优和单卡八个 pack 的对照实验。"
         }
       ],
@@ -56,18 +57,18 @@
       "url": "https://arxiv.org/html/2608.30320v1",
       "locator": "第 2.3 节的 n-gram 嵌入，以及第 3.1 节的优化器实现段落。",
       "task_ids": [
-        "N09",
-        "N10"
+        "RSI-031",
+        "RSI-001"
       ],
       "evidence": [
         {
-          "task": "N09",
-          "title": "从主存按需获取 n-gram 嵌入行",
+          "task": "RSI-031",
+          "title": "从主存按需读取超大 n-gram 嵌入表",
           "locator": "第 2.3 节，n-gram 嵌入与由输入 token 决定的查表位置。"
         },
         {
-          "task": "N10",
-          "title": "平衡各进程的整矩阵 Muon 更新",
+          "task": "RSI-001",
+          "title": "实现分布式 Muon 优化器",
           "locator": "第 3.1 节「优化器」的实现段落，讨论按元素数均分矩阵后的负载不均。"
         }
       ],
@@ -90,18 +91,18 @@
       "url": "https://arxiv.org/html/2609.19969v1",
       "locator": "第 3.2.1–3.2.2 节的滑窗注意力有限回放，以及第 5.2.4 节的大规模同策略蒸馏。",
       "task_ids": [
-        "N07",
-        "N08"
+        "RSI-027",
+        "RSI-019"
       ],
       "evidence": [
         {
-          "task": "N07",
-          "title": "有限回放后恢复丢失的局部 KV",
+          "task": "RSI-027",
+          "title": "恢复长会话中被淘汰的滑窗缓存",
           "locator": "第 3.2.1–3.2.2 节，通过编码器滑窗注意力的有限回放近似恢复状态。"
         },
         {
-          "task": "N08",
-          "title": "在请求仍在途时切换蒸馏配方",
+          "task": "RSI-019",
+          "title": "在线切换蒸馏教师和数据配比",
           "locator": "第 5.2.4 节，动态切换配置后，新旧配置的请求同时在途。"
         }
       ],
@@ -128,12 +129,12 @@
       "url": "https://arxiv.org/html/2606.15079v1",
       "locator": "第 4.1.1 节图 10 的 Lightning Attention 上下文并行，以及第 4.1.2 节的变长序列算子融合。",
       "task_ids": [
-        "N11"
+        "RSI-002"
       ],
       "evidence": [
         {
-          "task": "N11",
-          "title": "在线性注意力的序列分片之间传递循环状态",
+          "task": "RSI-002",
+          "title": "让多张 GPU 协同训练一条超长序列",
           "locator": "第 4.1.1 节图 10 的 Lightning Attention 上下文并行；第 4.1.2 节的变长序列算子融合。"
         }
       ],
@@ -156,12 +157,12 @@
       "url": "https://arxiv.org/html/2609.36071v1",
       "locator": "第 3.1–3.2 节的研究运行框架与数据构建，见图 2–3。",
       "task_ids": [
-        "N12"
+        "RSI-023"
       ],
       "evidence": [
         {
-          "task": "N12",
-          "title": "从乱序工具日志还原各分支可见的训练样本",
+          "task": "RSI-023",
+          "title": "把并行工具调用还原成训练样本",
           "locator": "第 3.1–3.2 节、图 2–3，涉及研究运行框架、数据构建，以及部分完成和失败的轨迹。"
         }
       ],
@@ -184,42 +185,42 @@
       "url": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/",
       "locator": "图 3–7，以及策略权重传输、容错与弹性伸缩段落。",
       "task_ids": [
-        "M3",
-        "M4",
-        "M5",
-        "M6",
-        "M7",
-        "M8"
+        "RSI-010",
+        "RSI-012",
+        "RSI-009",
+        "RSI-016",
+        "RSI-026",
+        "RSI-017"
       ],
       "evidence": [
         {
-          "task": "M3",
-          "title": "在异构 GPU 上对齐训练与解码的动作概率",
+          "task": "RSI-010",
+          "title": "修复训练与推理之间的策略概率偏差",
           "locator": "图 5–6 的数值精度与训推数值一致性实验。"
         },
         {
-          "task": "M4",
-          "title": "限制异步 GRPO 组内样本的策略版本滞后",
+          "task": "RSI-012",
+          "title": "限制异步强化学习中的策略滞后",
           "locator": "图 3–4 的异步 GRPO。在组内仍有慢轨迹时，将已就绪的组派发给训练端。"
         },
         {
-          "task": "M5",
-          "title": "向不同分片布局的采样副本发布完整权重",
+          "task": "RSI-009",
+          "title": "让采样服务在策略更新期间保持可用",
           "locator": "图 4 后的权重传输段落介绍两阶段传输。"
         },
         {
-          "task": "M6",
-          "title": "恢复中断的强化学习服务，确保样本只训练一次",
+          "task": "RSI-016",
+          "title": "故障恢复后避免重复训练同一批样本",
           "locator": "长时间运行作业的容错段落，重点是组件故障后的恢复。"
         },
         {
-          "task": "M7",
-          "title": "用低精度 KV 缓存容纳更长的上下文",
+          "task": "RSI-026",
+          "title": "按请求负载调整 KV 缓存精度",
           "locator": "图 5 的数值精度实验，包含 MAI Base 2 的权重与 KV 存储格式。"
         },
         {
-          "task": "M8",
-          "title": "在运行中为强化学习作业增减工作进程",
+          "task": "RSI-017",
+          "title": "在强化学习训练中动态增减 GPU",
           "locator": "计算资源弹性与运行时伸缩段落，见图 7。"
         }
       ],
@@ -244,54 +245,54 @@
       "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
       "locator": "第 2.1、3.1、3.3.2、6.4.1–6.4.2 节，图 6、11、22–26。",
       "task_ids": [
-        "X1",
-        "X2",
-        "X3",
-        "X5",
-        "X6",
-        "X7",
-        "X8",
-        "X9"
+        "RSI-025",
+        "RSI-024",
+        "RSI-033",
+        "RSI-014",
+        "RSI-020",
+        "RSI-004",
+        "RSI-005",
+        "RSI-022"
       ],
       "evidence": [
         {
-          "task": "X1",
-          "title": "为长上下文解码选出有用的历史块",
+          "task": "RSI-025",
+          "title": "用稀疏注意力加速长文生成",
           "locator": "第 2.1 节的 MSA2 与第 3.1 节图 6 的稀疏算子相对吞吐量。"
         },
         {
-          "task": "X2",
-          "title": "解码需要 KV 页时，及时从 SSD 读回正确内容",
+          "task": "RSI-024",
+          "title": "用 SSD 扩展长上下文推理的 KV 缓存",
           "locator": "第 3.3.2 节，21–22 页的 MFlashKV，图 11 为执行时间线。"
         },
         {
-          "task": "X3",
-          "title": "根据工具返回情况调度预填充与解码",
+          "task": "RSI-033",
+          "title": "应对工具结果集中返回时的推理高峰",
           "locator": "第 6.4.1 节，45–47 页；图 22 描述预测式 rollout 调度与 prefill/decode 在线切换。"
         },
         {
-          "task": "X5",
-          "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
+          "task": "RSI-014",
+          "title": "将未完成的采样任务迁移到空闲 GPU",
           "locator": "第 6.4.1 节，46–47 页；通过 Fast MegaEngine 为半异步强化学习中的慢轨迹提供快速通道。"
         },
         {
-          "task": "X6",
-          "title": "用两个常驻槽位完成八个教师版本的评分",
+          "task": "RSI-020",
+          "title": "用有限显存为八个教师模型调度评分任务",
           "locator": "第 6.4.1 节，48–49 页，图 23–24 的多教师切换。"
         },
         {
-          "task": "X7",
-          "title": "在分叉训练轨迹间共享前缀计算",
+          "task": "RSI-004",
+          "title": "让多条智能体轨迹共享前缀计算",
           "locator": "第 6.4.2 节，50 页，图 25 的树形轨迹训练。"
         },
         {
-          "task": "X8",
-          "title": "用采样路由记录调整 MoE 专家放置",
+          "task": "RSI-005",
+          "title": "缓解 MoE 训练中的专家负载不均",
           "locator": "第 6.4.2 节，51 页，图 26 的专家负载均衡。"
         },
         {
-          "task": "X9",
-          "title": "在采样和训练之间复用视觉特征",
+          "task": "RSI-022",
+          "title": "在采样和训练之间复用图像特征",
           "locator": "第 6.4.2 节，52–53 页的共享视觉编码器。"
         }
       ],
@@ -324,54 +325,54 @@
       "url": "https://www.minimax.io/blog/forge-v2",
       "locator": "图 2、3、5、6、7，以及训推对齐、共享视觉编码器、容错与稳定性段落。",
       "task_ids": [
-        "M3",
-        "M6",
-        "X3",
-        "X5",
-        "X6",
-        "X7",
-        "X8",
-        "X9"
+        "RSI-010",
+        "RSI-016",
+        "RSI-033",
+        "RSI-014",
+        "RSI-020",
+        "RSI-004",
+        "RSI-005",
+        "RSI-022"
       ],
       "evidence": [
         {
-          "task": "M3",
-          "title": "在异构 GPU 上对齐训练与解码的动作概率",
+          "task": "RSI-010",
+          "title": "修复训练与推理之间的策略概率偏差",
           "locator": "训练与推理系统一节中关于逐位一致的段落。"
         },
         {
-          "task": "M6",
-          "title": "恢复中断的强化学习服务，确保样本只训练一次",
+          "task": "RSI-016",
+          "title": "故障恢复后避免重复训练同一批样本",
           "locator": "容错与稳定性一节中的故障处理和备用资源。"
         },
         {
-          "task": "X3",
-          "title": "根据工具返回情况调度预填充与解码",
+          "task": "RSI-033",
+          "title": "应对工具结果集中返回时的推理高峰",
           "locator": "图 2 的预测式 rollout 调度。"
         },
         {
-          "task": "X5",
-          "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
+          "task": "RSI-014",
+          "title": "将未完成的采样任务迁移到空闲 GPU",
           "locator": "图 3 的 Fast MegaEngine 与半异步迭代时间线。"
         },
         {
-          "task": "X6",
-          "title": "用两个常驻槽位完成八个教师版本的评分",
+          "task": "RSI-020",
+          "title": "用有限显存为八个教师模型调度评分任务",
           "locator": "图 5 的按需专家热切换。"
         },
         {
-          "task": "X7",
-          "title": "在分叉训练轨迹间共享前缀计算",
+          "task": "RSI-004",
+          "title": "让多条智能体轨迹共享前缀计算",
           "locator": "图 6 的树形 MSA 与第一版前缀合并策略的对比。"
         },
         {
-          "task": "X8",
-          "title": "用采样路由记录调整 MoE 专家放置",
+          "task": "RSI-005",
+          "title": "缓解 MoE 训练中的专家负载不均",
           "locator": "图 7 利用 rollout 路由记录平衡专家负载。"
         },
         {
-          "task": "X9",
-          "title": "在采样和训练之间复用视觉特征",
+          "task": "RSI-022",
+          "title": "在采样和训练之间复用图像特征",
           "locator": "共享视觉编码器一节描述 rollout 与训练端如何复用特征。"
         }
       ],
@@ -398,12 +399,12 @@
       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
       "locator": "第 4.5.2 节第 18 页，远程教师系统与全词表蒸馏。",
       "task_ids": [
-        "N02"
+        "RSI-018"
       ],
       "evidence": [
         {
-          "task": "N02",
-          "title": "在两张 GPU 间完成全词表蒸馏",
+          "task": "RSI-018",
+          "title": "跨 GPU 实现全词表蒸馏",
           "locator": "第 4.5.2 节第 18 页，远程教师系统与基于全词表 logits 的 KL 散度。"
         }
       ],
@@ -434,18 +435,18 @@
       "url": "https://arxiv.org/html/2607.24653v2",
       "locator": "第 5.3.1 节复用梯度缓冲区执行非策略模型前向；第 5.4.2 节验证投机解码的循环状态。",
       "task_ids": [
-        "N05",
-        "N06"
+        "RSI-015",
+        "RSI-028"
       ],
       "evidence": [
         {
-          "task": "N05",
-          "title": "让参考策略评分借用空闲显存",
+          "task": "RSI-015",
+          "title": "让策略训练和参考模型打分共用显存",
           "locator": "第 5.3.1 节，复用梯度缓冲区执行非策略模型前向。"
         },
         {
-          "task": "N06",
-          "title": "草稿被拒绝后恢复正确的循环状态",
+          "task": "RSI-028",
+          "title": "草稿被拒后恢复投机解码的循环状态",
           "locator": "第 5.4.2 节，投机验证后保留最后一个已接受 token 的循环状态。"
         }
       ],
@@ -471,18 +472,18 @@
       "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf",
       "locator": "第 5.3 节第 46 页的中间隐藏态，以及第 5.4 节第 47–48 页和第 48 页表 24。",
       "task_ids": [
-        "N06",
-        "N14"
+        "RSI-028",
+        "RSI-029"
       ],
       "evidence": [
         {
-          "task": "N06",
-          "title": "草稿被拒绝后恢复正确的循环状态",
+          "task": "RSI-028",
+          "title": "草稿被拒后恢复投机解码的循环状态",
           "locator": "第 5.4 节，47–48 页。表 24 位于第 48 页，对比开启和关闭 ReplaySSM。"
         },
         {
-          "task": "N14",
-          "title": "前缀缓存命中后恢复草稿头所需状态",
+          "task": "RSI-029",
+          "title": "命中前缀缓存后恢复投机解码",
           "locator": "第 5.3 节第 46 页，混合模型的缓存检查点与草稿头缺失末步中间隐藏态。"
         }
       ],
@@ -508,36 +509,36 @@
       "url": "https://arxiv.org/html/2611.26358v1",
       "locator": "第 4.4 节的训练服务、第 4.4.2 节的生产经验，以及第 6.7.3–6.7.5 节。",
       "task_ids": [
-        "M5",
-        "M6",
-        "R2",
-        "R3",
-        "R4"
+        "RSI-009",
+        "RSI-016",
+        "RSI-003",
+        "RSI-011",
+        "RSI-007"
       ],
       "evidence": [
         {
-          "task": "M5",
-          "title": "向不同分片布局的采样副本发布完整权重",
+          "task": "RSI-009",
+          "title": "让采样服务在策略更新期间保持可用",
           "locator": "第 4.4 节训练服务中的权重分发段落。"
         },
         {
-          "task": "M6",
-          "title": "恢复中断的强化学习服务，确保样本只训练一次",
+          "task": "RSI-016",
+          "title": "故障恢复后避免重复训练同一批样本",
           "locator": "第 4.4 节训练服务的检查点与恢复，以及第 6.7.4–6.7.5 节。"
         },
         {
-          "task": "R2",
-          "title": "把长度悬殊的采样序列装入双卡训练批次",
+          "task": "RSI-003",
+          "title": "为变长序列均衡分配多卡训练负载",
           "locator": "第 4.4 节的批次准备与装箱，见图 34；第 4.4.2 节给出长轨迹数据。"
         },
         {
-          "task": "R3",
-          "title": "按采样时的候选集归一化长轨迹的动作概率",
+          "task": "RSI-011",
+          "title": "按采样时的候选集计算策略梯度",
           "locator": "第 4.4 节的采样一致性与内存效率，第 4.4.2 节给出轨迹长度。"
         },
         {
-          "task": "R4",
-          "title": "训练期间异步保存可恢复的快照",
+          "task": "RSI-007",
+          "title": "实现分布式训练的异步检查点与恢复",
           "locator": "第 6.7.3 节的异步检查点，以及第 4.4 节训练服务的检查点与恢复。"
         }
       ],
@@ -560,42 +561,42 @@
       "url": "https://thinkingmachines.ai/news/inkling-2-small/",
       "locator": "训练 Inkling 2 Small 一节的强化学习内容，以及基准测试一节之前的系统说明。",
       "task_ids": [
-        "M3",
-        "M4",
-        "M5",
-        "T1",
-        "T3",
-        "T4"
+        "RSI-010",
+        "RSI-012",
+        "RSI-009",
+        "RSI-006",
+        "RSI-032",
+        "RSI-030"
       ],
       "evidence": [
         {
-          "task": "M3",
-          "title": "在异构 GPU 上对齐训练与解码的动作概率",
+          "task": "RSI-010",
+          "title": "修复训练与推理之间的策略概率偏差",
           "locator": "训练一节中关于 NVFP4 训练与采样的强化学习系统段落。"
         },
         {
-          "task": "M4",
-          "title": "限制异步 GRPO 组内样本的策略版本滞后",
+          "task": "RSI-012",
+          "title": "限制异步强化学习中的策略滞后",
           "locator": "训练一节中的异步强化学习与 rollout 耗时分位数。"
         },
         {
-          "task": "M5",
-          "title": "向不同分片布局的采样副本发布完整权重",
+          "task": "RSI-009",
+          "title": "让采样服务在策略更新期间保持可用",
           "locator": "训练一节中的 GPUDirect RDMA 与不受并行布局影响的校验和。"
         },
         {
-          "task": "T1",
-          "title": "压缩 MoE 专家输出的跨卡回传",
+          "task": "RSI-006",
+          "title": "降低 MoE 专家输出的跨卡通信开销",
           "locator": "训练一节中关于低精度专家层的说明。"
         },
         {
-          "task": "T3",
-          "title": "在等待工具返回期间保留会话 KV",
+          "task": "RSI-032",
+          "title": "工具返回后快速恢复智能体会话",
           "locator": "训练一节中的会话粘性路由与 KV 缓存向 DRAM 的卸载。"
         },
         {
-          "task": "T4",
-          "title": "为投机解码的三个阶段分配 CUDA Graph 显存",
+          "task": "RSI-030",
+          "title": "在 CUDA Graph 和 KV 缓存之间分配显存",
           "locator": "强化学习采样段落描述 prefill、草拟和验证阶段的图执行。"
         }
       ],
@@ -624,18 +625,18 @@
       "url": "https://arxiv.org/html/2610.11959v1",
       "locator": "第 6.2 节的大体积轨迹数据，第 6.3 节图 15–16 的样本混合。",
       "task_ids": [
-        "N03",
-        "N04"
+        "RSI-021",
+        "RSI-013"
       ],
       "evidence": [
         {
-          "task": "N03",
-          "title": "把大型采样轨迹张量送到对应训练分片",
+          "task": "RSI-021",
+          "title": "按需分发多模态轨迹到训练分片",
           "locator": "第 6.2 节，轨迹数据量、驱动进程内存与多模态数据。"
         },
         {
-          "task": "N04",
-          "title": "按来源收齐每次更新所需的有效采样组",
+          "task": "RSI-013",
+          "title": "按来源配齐每轮训练的有效样本",
           "locator": "第 6.3 节图 15–16 的样本混合器；图 16 使用六个数据源的轨迹回放模拟。"
         }
       ],
@@ -660,12 +661,12 @@
       "url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
       "locator": "「Scaling Muon」一节中的完整动量矩阵重分片与实测结果。",
       "task_ids": [
-        "N10"
+        "RSI-001"
       ],
       "evidence": [
         {
-          "task": "N10",
-          "title": "平衡各进程的整矩阵 Muon 更新",
+          "task": "RSI-001",
+          "title": "实现分布式 Muon 优化器",
           "locator": "「Scaling Muon」一节，对完整矩阵执行 Newton–Schulz 迭代并通过 all-to-all 重分片。"
         }
       ],
@@ -692,54 +693,54 @@
       "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf",
       "locator": "第 2.1、3.1、3.3.2、6.4.1–6.4.2 节，图 6、11、22–26。",
       "task_ids": [
-        "X1",
-        "X2",
-        "X3",
-        "X5",
-        "X6",
-        "X7",
-        "X8",
-        "X9"
+        "RSI-025",
+        "RSI-024",
+        "RSI-033",
+        "RSI-014",
+        "RSI-020",
+        "RSI-004",
+        "RSI-005",
+        "RSI-022"
       ],
       "evidence": [
         {
-          "task": "X1",
-          "title": "为长上下文解码选出有用的历史块",
+          "task": "RSI-025",
+          "title": "用稀疏注意力加速长文生成",
           "locator": "首次发布的 PDF。第 2.1 节的 MSA2 与第 3.1 节图 6 的稀疏算子相对吞吐量。"
         },
         {
-          "task": "X2",
-          "title": "解码需要 KV 页时，及时从 SSD 读回正确内容",
+          "task": "RSI-024",
+          "title": "用 SSD 扩展长上下文推理的 KV 缓存",
           "locator": "首次发布的 PDF。第 3.3.2 节，21–22 页的 MFlashKV，图 11 为执行时间线。"
         },
         {
-          "task": "X3",
-          "title": "根据工具返回情况调度预填充与解码",
+          "task": "RSI-033",
+          "title": "应对工具结果集中返回时的推理高峰",
           "locator": "首次发布的 PDF。第 6.4.1 节，45–47 页；图 22 描述预测式 rollout 调度与 prefill/decode 在线切换。"
         },
         {
-          "task": "X5",
-          "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
+          "task": "RSI-014",
+          "title": "将未完成的采样任务迁移到空闲 GPU",
           "locator": "首次发布的 PDF。第 6.4.1 节，46–47 页；通过 Fast MegaEngine 为半异步强化学习中的慢轨迹提供快速通道。"
         },
         {
-          "task": "X6",
-          "title": "用两个常驻槽位完成八个教师版本的评分",
+          "task": "RSI-020",
+          "title": "用有限显存为八个教师模型调度评分任务",
           "locator": "首次发布的 PDF。第 6.4.1 节，48–49 页，图 23–24 的多教师切换。"
         },
         {
-          "task": "X7",
-          "title": "在分叉训练轨迹间共享前缀计算",
+          "task": "RSI-004",
+          "title": "让多条智能体轨迹共享前缀计算",
           "locator": "首次发布的 PDF。第 6.4.2 节，50 页，图 25 的树形轨迹训练。"
         },
         {
-          "task": "X8",
-          "title": "用采样路由记录调整 MoE 专家放置",
+          "task": "RSI-005",
+          "title": "缓解 MoE 训练中的专家负载不均",
           "locator": "首次发布的 PDF。第 6.4.2 节，51 页，图 26 的专家负载均衡。"
         },
         {
-          "task": "X9",
-          "title": "在采样和训练之间复用视觉特征",
+          "task": "RSI-022",
+          "title": "在采样和训练之间复用图像特征",
           "locator": "首次发布的 PDF。第 6.4.2 节，52–53 页的共享视觉编码器。"
         }
       ],
@@ -770,12 +771,12 @@
       "url": "https://m.sohu.com/a/1111065513_553580",
       "locator": "强化学习系统讨论中，让慢轨迹切换到更快推理通道的段落。",
       "task_ids": [
-        "X5"
+        "RSI-014"
       ],
       "evidence": [
         {
-          "task": "X5",
-          "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
+          "task": "RSI-014",
+          "title": "将未完成的采样任务迁移到空闲 GPU",
           "locator": "将慢轨迹迁移到更快推理通道的段落。整理稿里的音译词与英文产品名的对应关系仍待核实。"
         }
       ],
@@ -786,7 +787,7 @@
       "artifact_url": "https://m.sohu.com/a/1111065513_553580",
       "artifact_sha256": "85bd21d574359d1eeb5937f470dbd5f6beac1103dc2ee3700cc0159ad67a0ac2",
       "artifact_format": "html",
-      "note": "X5 的工程依据来自 Forge 图 3。中文整理稿里的音译名称尚未与英文产品名建立确切对应。"
+      "note": "RSI-014 的工程依据来自 Forge 图 3。中文整理稿里的音译名称尚未与英文产品名建立确切对应。"
     },
     {
       "id": "mistral-large-4-initial",
@@ -804,12 +805,12 @@
       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
       "locator": "第 4.5.2 节第 18 页，远程教师系统与全词表蒸馏。",
       "task_ids": [
-        "N02"
+        "RSI-018"
       ],
       "evidence": [
         {
-          "task": "N02",
-          "title": "在两张 GPU 间完成全词表蒸馏",
+          "task": "RSI-018",
+          "title": "跨 GPU 实现全词表蒸馏",
           "locator": "首次发布的 PDF。第 4.5.2 节第 18 页，远程教师系统与基于全词表 logits 的 KL 散度。"
         }
       ],
@@ -839,18 +840,18 @@
       "url": "https://arxiv.org/html/2607.24653v1",
       "locator": "版本记录中的首次提交。题卡的小节定位采用 v2 阅读版。",
       "task_ids": [
-        "N05",
-        "N06"
+        "RSI-015",
+        "RSI-028"
       ],
       "evidence": [
         {
-          "task": "N05",
-          "title": "让参考策略评分借用空闲显存",
+          "task": "RSI-015",
+          "title": "让策略训练和参考模型打分共用显存",
           "locator": "早期版本。第 5.3.1 节，复用梯度缓冲区执行非策略模型前向。题卡采用 v2。"
         },
         {
-          "task": "N06",
-          "title": "草稿被拒绝后恢复正确的循环状态",
+          "task": "RSI-028",
+          "title": "草稿被拒后恢复投机解码的循环状态",
           "locator": "早期版本。第 5.4.2 节，投机验证后保留最后一个已接受 token 的循环状态。题卡采用 v2。"
         }
       ],
@@ -875,12 +876,12 @@
       "url": "https://thinkingmachines.ai/blog/end-to-end-4-bit-training/",
       "locator": "量化通信一节图 5，对比专家结果合并的数据量与完整 MoE 层耗时。",
       "task_ids": [
-        "T1"
+        "RSI-006"
       ],
       "evidence": [
         {
-          "task": "T1",
-          "title": "压缩 MoE 专家输出的跨卡回传",
+          "task": "RSI-006",
+          "title": "降低 MoE 专家输出的跨卡通信开销",
           "locator": "量化通信一节图 5，专家结果合并的数据搬运量和 MoE 整层时间。"
         }
       ],

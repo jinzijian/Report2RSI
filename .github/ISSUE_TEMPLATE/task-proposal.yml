@@ -2,6 +2,15 @@ name: Propose an engineering task
 description: Bring an engineering problem from a frontier AI lab report into the benchmark.
 title: "[Proposal] "
 body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Suggested evaluation track
+      description: A short proposal is enough. Contributors can refine the setup after claiming the task.
+      options:
+        - Independent reproduction
+        - Open engineering
+        - To be determined
   - type: textarea
     id: source
     attributes:
@@ -13,13 +22,13 @@ body:
     id: problem
     attributes:
       label: What should the agent build or fix?
-      description: Describe the engineering decision and the information available to the agent. Pretraining, post-training, inference, and other parts of model development are in scope.
+      description: Describe the bottleneck, the subsystem the agent would own, and a difficult case that affects the training or inference run.
     validations:
       required: true
   - type: textarea
     id: verification
     attributes:
-      label: Reproduction and verification
-      description: Describe a starter, feasible workload, target resources, and how a verifier could distinguish a correct patch from a shortcut.
+      label: End-to-end verification
+      description: Suggest a correctness check and a full-run metric. For reproduction, identify a comparable implementation. For open engineering, suggest a baseline.
     validations:
       required: true

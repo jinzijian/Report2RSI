@@ -1,50 +1,50 @@
 # Report2RSI
 
-从前沿大语言模型技术报告中提炼的可复验 RSI 任务
+[官网](https://jinzijian.github.io/Report2RSI/index.zh.html) · [English](README.md) · [浏览题库](https://jinzijian.github.io/Report2RSI/index.zh.html#catalog) · [参与贡献](CONTRIBUTING.md)
 
-**官网** · [https://jinzijian.github.io/Report2RSI/](https://jinzijian.github.io/Report2RSI/index.zh.html) · [English](README.md)
-
-递归自我改进（RSI）始于一个闭环：智能体构建更强的下一代，再由下一代加速研发本身。要走向这一闭环，智能体必须先能独立完成前沿 AI 实验室的一线工程。
-
-Report2RSI v1.0 取材于前沿实验室近六个月的公开技术报告，提炼出 33 道真实研发难题，以可复验的工程结果为标尺，衡量智能体在大模型训练与推理的核心工程任务上的真实能力。基准此后每六个月更新一次，持续同步一线研发的最新挑战。
+智能体能否独立开发一个子系统，在保证结果正确的前提下，加快模型训练或推理？这是实现递归自我改进（RSI）所需要的工程能力。Report2RSI 从前沿实验室的技术报告中提炼问题，要求智能体把实现接入真实的训练或推理流程，跑完端到端任务。
 
 ## 题库
 
-[浏览题库](https://jinzijian.github.io/Report2RSI/index.zh.html#catalog) · [读取公开题卡数据](docs/catalog.zh.json) · [版本发布](https://github.com/jinzijian/Report2RSI/releases) · [参与贡献](CONTRIBUTING.md) · [题源与审核](https://jinzijian.github.io/Report2RSI/sources.zh.html)
+**33 道题**覆盖分布式训练、强化学习、蒸馏与训练数据、长上下文推理和推理服务。先检查正确性、质量和资源限制，再比较端到端性能。
 
-**题库 1.0 于 2026 年 12 月 6 日发布。** 现行题库的 33 道工程题涵盖预训练、强化学习和模型推理服务，取材于 14 份主要出版物和 6 份辅助材料。
+| 评测方式 | 题数 | 交付与评测 |
+| --- | ---: | --- |
+| 独立复现 | 11 | 隐藏参考实现，由智能体独立完成目标子系统。在相同硬件和负载下比较两套实现的效率。 |
+| 开放研发 | 22 | 允许智能体在任务约束内自主改造现有系统。用未公开的负载与调优过的基线比较。 |
 
-预训练题 N10 关注如何在多个进程间分配 Muon 优化器的更新工作。矩阵形状各异，即使按元素数均分，每个进程的计算量也可能不同。Qwen3.8-Next 报告第 3.1 节记录了这种负载不均。微软的《Frontier Pre-training at Microsoft AI》介绍了如何重组完整矩阵以完成更新。N10 正在招募实现者。[N10 题面与来源](https://jinzijian.github.io/Report2RSI/index.zh.html#case-N10) · [认领 N10](https://github.com/jinzijian/Report2RSI/issues/30)
+- [RSI-001 · 实现分布式 Muon 优化器](https://jinzijian.github.io/Report2RSI/index.zh.html#case-RSI-001) 要求智能体重组分片矩阵，在多个进程间均衡分配更新工作并回写参数。逐步核对权重和动量，与方法作者的实现比较完整训练耗时。
+- [RSI-009 · 让采样服务在策略更新期间保持可用](https://jinzijian.github.io/Report2RSI/index.zh.html#case-RSI-009) 要求权重传输中断后仍能继续采样。确保每条请求使用同一版本的权重，再比较两个副本交齐新版首批样本所需的时间。
 
-两个公开的 CPU 起始项目分别验证训练与解码的动作概率、KV 缓存分页。只需 Python 3.9 或更高版本及其标准库，即可离线运行。
+**题库 1.0** 于 2026 年 12 月 6 日发布，12 月 12 日修订。新题号从 `RSI-001` 到 `RSI-033`，与题源和评测方式分别维护。认领讨论和起始项目路径保持不变。
 
-| 题目 | 本地可运行的内容 | 校准所需硬件 |
-| --- | --- | --- |
-| [M3 · 训练与解码的动作概率](starters/M3) | 在小型数值模型上，分别用因果训练前向和增量解码给固定的目标词元评分。 | 同一运行环境可访问一张 A100 和一张 H100，以便双向比较。 |
-| [X2 · KV 缓存分页](starters/X2) | 回放页请求，检查缓存调度器实际发起的传输。 | 一台支持 CUDA 的 Linux 主机，配备本地 NVMe 存储，并能核验设备的物理读取量。 |
-
-两题都已运行 CPU 开发检查。正式 GPU 校准和发布门槛仍待完成。
-
-## 运行起始项目
-
-从克隆仓库的根目录运行 M3 示例。
-
-```sh
-cd starters/M3
-python3 worker.py < example.json
-```
-
-输出逐行列出每个目标词元的请求 ID、解码步号、词元 ID 和对数概率。各起始项目的 README 列出了可修改的文件、性能分析命令和补丁格式。
+[公开题卡数据](docs/catalog.zh.json) · [新旧编号对照](docs/task-ids.md) · [题源与审核](https://jinzijian.github.io/Report2RSI/sources.zh.html) · [历史版本](https://github.com/jinzijian/Report2RSI/releases)
 
 ## 认领任务
 
-在题库中打开题卡，点击认领链接。在该题的 GitHub issue 中留言，说明你想负责哪部分工作，以及计划提交什么验证材料。维护者会在同一讨论串确认范围，方便贡献者分工。[浏览题库](https://jinzijian.github.io/Report2RSI/index.zh.html#catalog) · [任务认领列表](https://github.com/jinzijian/Report2RSI/issues?q=is%3Aissue+label%3Atask-claim) · [贡献指南](CONTRIBUTING.md)
+打开题卡中的认领链接，先查看已有分工，再留言说明准备负责的部分和能提交的验证材料。可以参与细化负载、编写判题器、构建 Docker 环境或提供硬件。维护者会在同一讨论串协调分工。已经认领的题目继续使用原来的 issue，无需重新认领。
+
+[认领讨论列表](https://github.com/jinzijian/Report2RSI/issues?q=is%3Aissue+label%3Atask-claim) · [贡献指南](CONTRIBUTING.md)
+
+## 运行 CPU 起始项目
+
+两个示例只需 Python 3.9 或更高版本及其标准库，即可离线检查部分行为。正式硬件校准和端到端性能测量仍待完成。
+
+| 题目 | 本地检查 | 完整工程目标 |
+| --- | --- | --- |
+| [RSI-010 · 修复训练与推理之间的策略概率偏差](starters/M3) | 用小型数值模型分别在训练前向和增量解码中对固定的目标词元打分。 | 在 A100 和 H100 上对齐动作概率，验证策略更新并比较吞吐。 |
+| [RSI-024 · 用 SSD 扩展长上下文推理的 KV 缓存](starters/X2) | 回放页请求，检查缓存调度器发出的传输命令。 | 在统一解码器中实现 GPU 发起的 NVMe 读写，校验输出并比较冷、热缓存下的完整生成耗时。 |
+
+从仓库根目录分别运行两个示例。
+
+```sh
+(cd starters/M3 && python3 worker.py < example.json)
+(cd starters/X2 && python3 dev.py)
+```
 
 ## 题库更新
 
-欢迎提议预训练、强化学习、模型推理服务及其他前沿实验室工程领域的新题。请附上报告中的相关段落、能复现问题的工作负载，以及检验解法的方法。[提议新题](CONTRIBUTING.md#propose-a-task)
-
-维护者每半年审核一次新报告、社区提交的实现和运行记录，审核日为 6 月 6 日和 12 月 6 日。下次审核在 **2027 年 6 月 6 日**。每个版本都会列出题源时间窗口、稳定题号的变更，以及已在指定硬件上复验的结果。[发布流程](CONTRIBUTING.md#semiannual-release-review) · [历史版本](https://github.com/jinzijian/Report2RSI/releases)
+欢迎[提议新题](CONTRIBUTING.md#propose-a-task)。请附上报告原文位置、能复现瓶颈的负载和验证方法。维护者于每年 6 月 6 日和 12 月 6 日审核新报告、实现和测量结果。[下次审核](CONTRIBUTING.md#semiannual-release-review)在 **2027 年 6 月 6 日**。
 
 ## 在本地预览网站
 
@@ -54,4 +54,4 @@ python3 worker.py < example.json
 python3 -m http.server --bind 127.0.0.1 --directory docs 8000
 ```
 
-网站通过 GitHub Pages 发布，内容来自 `main` 分支下的 `/docs` 目录。
+网站通过 GitHub Pages 发布，内容来自 `main` 分支的 `/docs` 目录。

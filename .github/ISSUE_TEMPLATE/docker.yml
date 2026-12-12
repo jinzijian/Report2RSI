@@ -6,8 +6,8 @@ body:
     id: task
     attributes:
       label: Task ID
-      description: Use the stable ID from the catalog.
-      placeholder: M3
+      description: Use the RSI number from the task card and link this offer in the existing claim thread.
+      placeholder: RSI-010
     validations:
       required: true
   - type: textarea

@@ -1,5 +1,5 @@
 window.FLB_CASES = {
-  X2: {
+  "RSI-024": {
     steps: [
       { label: "公开所需页号", value: "3 和 7", note: "会话 0 · 词元 0 · 第 0 层" },
       { label: "注意力读取", value: "第 3 页", note: "裁判对该页的 4 KiB 数据计算摘要。" },
@@ -11,9 +11,9 @@ window.FLB_CASES = {
       { label: "零填充", value: "读取 0 次 · 核验通过 0/24" },
     ],
     command: "cd starters/X2 && python3 dev.py",
-    artifact: "evidence/X2.json",
+    artifact: "evidence/RSI-024.json",
   },
-  M3: {
+  "RSI-010": {
     steps: [
       { label: "指定目标", value: "词元 27", note: "请求 1 · 第 0 步" },
       { label: "选中之前", value: "−4.487366", note: "参考对数概率，单位为 nat。" },
@@ -25,6 +25,6 @@ window.FLB_CASES = {
       { label: "误差上限", value: "0.00002 nat" },
     ],
     command: "cd starters/M3 && python3 worker.py < example.json",
-    artifact: "evidence/M3.json",
+    artifact: "evidence/RSI-010.json",
   }
 };

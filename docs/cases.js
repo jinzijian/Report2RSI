@@ -1,5 +1,5 @@
 window.FLB_CASES = {
-  "X2": {
+  "RSI-024": {
     "steps": [
       {
         "label": "Pages revealed",
@@ -32,9 +32,9 @@ window.FLB_CASES = {
       }
     ],
     "command": "cd starters/X2 && python3 dev.py",
-    "artifact": "evidence/X2.json"
+    "artifact": "evidence/RSI-024.json"
   },
-  "M3": {
+  "RSI-010": {
     "steps": [
       {
         "label": "Fixed target",
@@ -67,6 +67,6 @@ window.FLB_CASES = {
       }
     ],
     "command": "cd starters/M3 && python3 worker.py < example.json",
-    "artifact": "evidence/M3.json"
+    "artifact": "evidence/RSI-010.json"
   }
 };
